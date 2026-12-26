@@ -2,7 +2,7 @@
  * Writes data/route-plan.json from the swarm's run order, RUN-ORDER.md in the rs-sdk fork, read
  * through git and never from its working tree (which has had post-run edits):
  *
- *   bun scripts/import-route-plan.ts /Users/<you>/projects/rs-sdk
+ *   bun scripts/import-route-plan.ts <rs-sdk checkout> [--christmas]
  *
  * It reads the run order as it stood when attempt 5 logged in, the file's last revision on main
  * before 23:56:33 PDT on 24 October, and fails unless that revision's priced rows are exactly the
@@ -16,7 +16,6 @@ import { writeFileSync } from 'node:fs';
 import type { PlanRow, RoutePlan } from '../src/route/log';
 import { findForbidden } from './forbidden';
 
-const OUT = 'data/route-plan.json';
 const FILE = 'docs/speedrun/RUN-ORDER.md';
 /** Attempt 5's run commit of record. */
 const RUN_COMMIT = '82f6da3a';
@@ -38,11 +37,14 @@ const fail = (msg: string): never => {
   process.exit(1);
 };
 
-const repo = process.argv[2] ?? fail('usage: bun scripts/import-route-plan.ts <rs-sdk checkout>');
+const repo = process.argv[2] ?? fail('usage: bun scripts/import-route-plan.ts <rs-sdk checkout> [--christmas]');
+const flag = process.argv[3];
+if ((flag && flag !== '--christmas') || process.argv.length > 4) fail('unknown arguments');
+const christmas = flag === '--christmas';
 const git = (...args: string[]) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 64 << 20 });
 
-const revision = git('log', '-1', '--format=%H %cI', `--before=${LOGIN}`, 'main', '--', FILE).trim().split(' ');
-const runCommit = git('show', '-s', '--format=%H %cI', RUN_COMMIT).trim().split(' ');
+const runCommit = git('show', '-s', '--format=%H %cI', christmas ? 'f7b2a8e65cd6' : RUN_COMMIT).trim().split(' ');
+const revision = christmas ? runCommit : git('log', '-1', '--format=%H %cI', `--before=${LOGIN}`, 'main', '--', FILE).trim().split(' ');
 if (revision.length !== 2 || runCommit.length !== 2) fail('could not resolve the revisions');
 try {
   git('merge-base', '--is-ancestor', runCommit[0]!, revision[0]!);
@@ -85,17 +87,22 @@ function table(rev: string, scenarioChecked: boolean): { rows: PlanRow[]; text: 
   return { rows, text };
 }
 
-const atLogin = table(revision[0]!, true);
+const atLogin = table(revision[0]!, !christmas);
 const atRun = table(runCommit[0]!, false);
 const figures = (rows: PlanRow[]) => JSON.stringify(rows.map((r) => [r.id, r.kind, r.expected, r.best, r.tags]));
 if (figures(atLogin.rows) !== figures(atRun.rows)) fail(`the priced rows at ${revision[0]} differ from the run commit's`);
-for (const id of Object.keys(SCENARIO)) if (!atLogin.rows.some((r) => r.id === id)) fail(`no row ${id}`);
+if (!christmas) for (const id of Object.keys(SCENARIO)) {
+  if (!atLogin.rows.some((r) => r.id === id)) fail(`no row ${id}`);
+}
 
-// The headline the revision states for attempt 5 on its run commit.
-const headline = atLogin.text.split('\n').findIndex((l) => /^\*\*Fold-in [\w.]+: attempt 5 on its run commit of record, 82f6da3a\b/.test(l));
-if (headline < 0) fail('no headline for attempt 5 on the run commit');
-const h =
-  /expected (\d[\d,]*\.\d), [\d,.]+ under the record \(best (\d[\d,]*\.\d)\)/.exec(atLogin.text.split('\n')[headline]!) ??
+const lines = atLogin.text.split('\n');
+const headline = christmas
+  ? lines.findIndex((l) => l.startsWith('| | | | **Steps and legs**'))
+  : lines.findIndex((l) => /^\*\*Fold-in [\w.]+: attempt 5 on its run commit of record, 82f6da3a\b/.test(l));
+if (headline < 0) fail('no headline total at launch');
+const h = (christmas
+  ? /\*\*(\d[\d,]*\.\d)\*\* \| \*\*(\d[\d,]*\.\d)\*\*/.exec(lines[headline]!)
+  : /expected (\d[\d,]*\.\d), [\d,.]+ under the record \(best (\d[\d,]*\.\d)\)/.exec(lines[headline]!)) ??
   fail('the headline does not state an expected and a best total');
 
 const plan: RoutePlan = {
@@ -115,5 +122,6 @@ const text =
   `  "rows": [\n${plan.rows.map((r) => `    ${JSON.stringify(r)}`).join(',\n')}\n  ]\n}\n`;
 const hit = findForbidden(text);
 if (hit) fail(`the output carries a ${hit.what}: …${text.slice(Math.max(0, hit.index - 40), hit.index + 40)}…`);
+const OUT = christmas ? 'data/route2-plan.json' : 'data/route-plan.json';
 writeFileSync(OUT, text);
 console.log(`import-route-plan: ${OUT}: ${plan.rows.length} rows from ${revision[0]!.slice(0, 10)}, total ${plan.total.expected}`);
