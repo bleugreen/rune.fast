@@ -101,7 +101,7 @@
   line-height: var(--leading-snug);
 }
 .purchaseFigure .purchases thead th:not(:first-child),
-.purchaseFigure .purchases td {
+.purchaseFigure .purchases td:not(:first-child) {
   padding-inline-start: var(--space-2);
   text-align: right;
 }
