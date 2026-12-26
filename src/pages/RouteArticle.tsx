@@ -12,6 +12,7 @@ interface RouteArticleProps<R extends RouteView> {
   title: string;
   dek: string;
   opening: readonly ReactNode[];
+  afterOpening?: ReactNode;
   words: Readonly<Record<string, StepWords<R>>>;
   storyTitles?: ReadonlyMap<string, string>;
   plannedBreaks?: ReadonlySet<number>;
@@ -20,7 +21,7 @@ interface RouteArticleProps<R extends RouteView> {
 }
 
 export function RouteArticle<R extends RouteView>({
-  route, title, dek, opening, words, storyTitles, plannedBreaks, finish, finishDetail,
+  route, title, dek, opening, afterOpening, words, storyTitles, plannedBreaks, finish, finishDetail,
 }: RouteArticleProps<R>) {
   const clock = useMemo(() => new ReadingClock(route.finish), [route]);
 
@@ -40,6 +41,7 @@ export function RouteArticle<R extends RouteView>({
                   {text}
                 </p>
               ))}
+              {afterOpening}
             </header>
 
             {route.steps.map((s) => (

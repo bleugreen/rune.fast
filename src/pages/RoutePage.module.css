@@ -95,6 +95,37 @@
   max-width: 30rem;
   margin: var(--space-2) 0 0;
 }
+.purchaseFigure .purchases {
+  width: 100%;
+  font-size: var(--label);
+  line-height: var(--leading-snug);
+}
+.purchaseFigure .purchases thead th:not(:first-child),
+.purchaseFigure .purchases td:not(:first-child) {
+  padding-inline-start: var(--space-2);
+  text-align: right;
+}
+.purchaseFigure .purchases tbody th,
+.purchaseFigure .purchases tfoot th {
+  padding: 0.3rem 0;
+  border-bottom: var(--stroke-hair) solid var(--hairline);
+  color: var(--ink);
+  vertical-align: top;
+}
+.purchases td {
+  vertical-align: top;
+}
+.purchaseFigure .purchases tfoot th,
+.purchaseFigure .purchases tfoot td {
+  font-weight: 600;
+}
+
+@media (max-width: 22.5rem) {
+  .head .purchaseFigure {
+    margin-inline-start: calc(-1 * (var(--axis) + var(--axis-gap)));
+  }
+}
+
 @media (max-width: 63.999rem) {
   .page {
     --axis: 1.75rem;

@@ -3,6 +3,8 @@ import { christmasRoute, scoreUrl, brackets, finish } from '../route/christmas';
 import type { RouteView } from '../route/model';
 import type { StepWords } from '../route/prose';
 import { RouteArticle } from './RouteArticle';
+import figure from './CostPage.module.css';
+import styles from './RoutePage.module.css';
 
 const copy: Record<string, string> = {
   fire: 'The first hand-off supplied the magic kit for Wind Strike at the chicken coop. The character lit a line of fires at Lumbridge, then enchanted rings. Doric’s quest and the runecrafting unlock came before the route left Falador.',
@@ -50,9 +52,72 @@ const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmas
     s.comparison ? 'The rehearsal with the middle full-run total of three Vannaka rehearsals, recorded before the run.' :
       'The priced run order at launch, with the run’s fishing and glory settings.'],
 }]));
+const purchases = [
+  ['Abyssal whip', '1', '149,000,000 (exact)', '149.0M'],
+  ['Amulet of glory(4)', '23', '~460,000', '~10.6M'],
+  ['Prayer potion(4)', '135', '~35,000', '~4.7M'],
+  ['Rune knife', '1,728', '~2,500', '~4.3M'],
+  ['Coal', '~5,900', '~450', '~2.7M'],
+  ['Dragon bones', '555', '4,500 (exact)', '2.5M'],
+  ['Grapes', '~520', 'up to 3,500', 'up to 1.8M'],
+  ['Adamantite ore', '~560', '~1,700', '~1.0M'],
+  ['Uncut emerald', '242', '~2,600', '~0.6M'],
+  ['Rune essence', '5,310', '45 to 50', '~0.3M'],
+] as const;
+
+function Purchases() {
+  return (
+    <figure className={`${figure.figure} ${styles.purchaseFigure}`}>
+      <figcaption className={figure.caption}>
+        <span className={figure.chartTitle} id="purchase-title">What was bought</span>
+        <span className={figure.chartSub}>
+          Amounts bought, not amounts used. Prices are in coins (gp), the game’s currency.
+          Most unit prices are approximate; the whip and dragon bones are exact.
+        </span>
+      </figcaption>
+      <table className={`${figure.table} ${styles.purchases}`} aria-labelledby="purchase-title">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Price each (gp)</th>
+            <th scope="col">Total (gp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {purchases.map(([item, amount, price, total]) => (
+            <tr key={item}>
+              <th scope="row">{item}</th>
+              <td>{amount}</td>
+              <td>{price}</td>
+              <td>{total}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colSpan={3}>Total for priced purchases</th>
+            <td>~177–178M</td>
+          </tr>
+        </tfoot>
+      </table>
+      <p className={figure.note}>
+        The whip cost 149.0M gp; the other priced items cost roughly 28–29M gp.
+      </p>
+      <p className={figure.note}>
+        Also bought, with no price in the trade summary: uncut sapphires, rubies and diamonds,
+        limpwurt roots, iron ore, blood, death, nature and cosmic runes, and a few iron bars.
+      </p>
+      <p className={figure.note}>
+        Source: the swarm’s armory trade records from the Grand Exchange, 24–25 December 2026.
+      </p>
+    </figure>
+  );
+}
+
 export function ChristmasRoutePage() {
   return <RouteArticle route={christmasRoute} title="The Christmas run"
     dek="cairn_xmas step by step, on the clock the hiscore keeps."
-    opening={opening} words={words}
+    opening={opening} afterOpening={<Purchases />} words={words}
     finish={<>At tick {fmtInt(finish)}, Agility became the last skill to reach 99. The <a href={scoreUrl}>official result</a> records all twenty at 99 and first place on the Maxed leaderboard.</>} />;
 }
