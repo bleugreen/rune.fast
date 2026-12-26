@@ -96,13 +96,19 @@ function Purchases() {
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row" colSpan={3}>Total purchased</th>
+            <th scope="row" colSpan={3}>Total for priced purchases</th>
             <td>~177–178M</td>
           </tr>
         </tfoot>
       </table>
       <p className={figure.note}>
         The whip cost 149.0M gp; the other priced items cost roughly 28–29M gp.
+      </p>
+      <p className={figure.note}>
+        Also bought, with no price in the trade summary: uncut sapphires, rubies and diamonds,
+        limpwurt roots, iron ore, blood, death, nature and cosmic runes, and a few iron bars.
+      </p>
+      <p className={figure.note}>
         Source: the swarm’s armory trade records from the Grand Exchange, 24–25 December 2026.
       </p>
     </figure>
