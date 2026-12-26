@@ -4,17 +4,17 @@ import { Clip } from '../clips/Clip';
 import { clipById } from '../clips/registry';
 import { TRICKS } from '../tricks/model';
 import { Break } from './Break';
-import type { Route, Step } from './model';
+import type { RouteView, Step } from './model';
 import { PlanBars } from './PlanBars';
 import type { StepWords } from './prose';
 import { Spine } from './Spine';
 import { ClockContext, type Points } from './useReadingTick';
 import styles from './Route.module.css';
 
-interface Props {
+interface Props<R extends RouteView> {
   step: Step;
-  route: Route;
-  words: StepWords;
+  route: R;
+  words: StepWords<R>;
   storyTitles?: ReadonlyMap<string, string>;
   /** Breaks that are planned logouts, by their index in the route. */
   planned?: ReadonlySet<number>;
@@ -36,7 +36,7 @@ export function trainsLine(step: Step): string {
  * section measures itself so the spine and the rail read the same map: its top is the step's first
  * tick, its bottom the next step's, and each break line holds or moves the clock by its own ticks.
  */
-export function StepSection({ step, route, words, storyTitles, planned }: Props) {
+export function StepSection<R extends RouteView>({ step, route, words, storyTitles, planned }: Props<R>) {
   const ref = useRef<HTMLElement>(null);
   const clock = useContext(ClockContext);
   const [geo, setGeo] = useState<{ points: Points; height: number } | null>(null);
@@ -72,7 +72,7 @@ export function StepSection({ step, route, words, storyTitles, planned }: Props)
 
   const renderBreak = (i: number) => {
     const b = step.breaks[i]!;
-    return <Break key={`brk-${i}`} brk={b} route={route} story={storyTitles ? { id: b.story, title: storyTitles.get(b.story) ?? '' } : undefined} planned={planned?.has(b.index)} />;
+    return <Break key={`brk-${i}`} brk={b} story={storyTitles ? { id: b.story, title: storyTitles.get(b.story) ?? '' } : undefined} planned={planned?.has(b.index)} />;
   };
 
   return (

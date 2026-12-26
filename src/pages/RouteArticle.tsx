@@ -1,27 +1,27 @@
 import { useMemo, type ReactNode } from 'react';
 import { MAX_LEVEL } from '../route/log';
-import type { Route } from '../route/model';
+import type { RouteView } from '../route/model';
 import type { StepWords } from '../route/prose';
 import { Rail, Strip } from '../route/Rail';
 import { StepSection } from '../route/StepSection';
 import { ClockContext, ReadingClock } from '../route/useReadingTick';
 import styles from './RoutePage.module.css';
 
-interface RouteArticleProps {
-  route: Route;
+interface RouteArticleProps<R extends RouteView> {
+  route: R;
   title: string;
   dek: string;
   opening: readonly ReactNode[];
-  words: Readonly<Record<string, StepWords>>;
+  words: Readonly<Record<string, StepWords<R>>>;
   storyTitles?: ReadonlyMap<string, string>;
   plannedBreaks?: ReadonlySet<number>;
   finish: ReactNode;
   finishDetail?: ReactNode;
 }
 
-export function RouteArticle({
+export function RouteArticle<R extends RouteView>({
   route, title, dek, opening, words, storyTitles, plannedBreaks, finish, finishDetail,
-}: RouteArticleProps) {
+}: RouteArticleProps<R>) {
   const clock = useMemo(() => new ReadingClock(route.finish), [route]);
 
   return (

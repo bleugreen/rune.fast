@@ -2,19 +2,19 @@ import { useId, useState } from 'react';
 import { fmtInt } from '../lib/numbers';
 import { fmtDuration } from '../lib/time';
 import type { Skill } from './log';
-import type { Route } from './model';
+import type { RouteView } from './model';
 import { useReadingTick } from './useReadingTick';
 import styles from './Route.module.css';
 
 interface RailState {
   tick: number;
   levels: Readonly<Record<Skill, number>>;
-  step: Route['steps'][number];
+  step: RouteView['steps'][number];
   /** The 99 just reached (Route.justReached). */
   now: Skill | undefined;
 }
 
-function useRail(route: Route): RailState {
+function useRail(route: RouteView): RailState {
   const tick = useReadingTick();
   return { tick, levels: route.levelsAt(tick), step: route.stepAt(tick), now: route.justReached(tick) };
 }
@@ -22,8 +22,8 @@ function useRail(route: Route): RailState {
 const skillClass = (s: RailState, skill: Skill) =>
   skill === s.now ? styles.skillNow : s.levels[skill] === 99 ? styles.skillDone : s.step.spec.trains.includes(skill) ? styles.skillLive : styles.skill;
 
-/** The rail's content: the tick, the clock bar, the step, and the 19 skills in the order they reached 99. */
-function RailBody({ route, state }: { route: Route; state: RailState }) {
+/** The rail's content: the tick, the clock bar, the step, and the skills in the order they reached 99. */
+function RailBody({ route, state }: { route: RouteView; state: RailState }) {
   const { tick, levels, step } = state;
   const at = (t: number) => `${(100 * t) / route.record}%`;
   return (
@@ -66,7 +66,7 @@ function RailBody({ route, state }: { route: Route; state: RailState }) {
 }
 
 /** The rail, as the desktop's sticky column. No live region: it would read out every scroll. */
-export function Rail({ route }: { route: Route }) {
+export function Rail({ route }: { route: RouteView }) {
   const state = useRail(route);
   return (
     <div className={styles.rail}>
@@ -75,8 +75,8 @@ export function Rail({ route }: { route: Route }) {
   );
 }
 
-/** The rail below 64rem: a sticky strip with the tick, the step and the 19 skills as columns; ▾ opens the whole rail. */
-export function Strip({ route }: { route: Route }) {
+/** The rail below 64rem: a sticky strip with the tick, the step and the skills as columns; ▾ opens the whole rail. */
+export function Strip({ route }: { route: RouteView }) {
   const state = useRail(route);
   const [open, setOpen] = useState(false);
   const panel = useId();

@@ -1,7 +1,7 @@
 import { fmtInt } from '../lib/numbers';
 import { fmtDuration, fmtPacificHm } from '../lib/time';
 import type { Skill } from './log';
-import type { Break, Route, ShortLogin, Step } from './model';
+import type { Break, Route, RouteView, ShortLogin, Step } from './model';
 
 /*
  * The Route page's words. Every figure in them is one the model holds, passed in and formatted
@@ -13,10 +13,10 @@ import type { Break, Route, ShortLogin, Step } from './model';
 /** A paragraph, a clip from data/clips.json, or one of the step's logged-out breaks, by its index in the step. */
 export type Block = { p: string } | { clip: string } | { brk: number };
 
-export interface StepWords {
-  body(s: Step, r: Route): Block[];
+export interface StepWords<R extends RouteView = Route> {
+  body(s: Step, r: R): Block[];
   /** Behind the step's closed Sources disclosure, in plain words. */
-  sources(s: Step, r: Route): string[];
+  sources(s: Step, r: R): string[];
 }
 
 /** Figures the prose states that belong to the game or the run order, not to this run's data. */
@@ -473,7 +473,7 @@ function secondsWord(r: Route, a: Skill, b: Skill): string {
 /* ------------------------------------------------------------------------- */
 
 /** What a short login inside a break did, in a few words, with its ticks. */
-export function loginWords(l: ShortLogin, r: Route): string {
+export function loginWords(l: ShortLogin): string {
   const un = l.unassigned ? `, and ${n(l.unassigned)} more that no log holds` : '';
   switch (l.id) {
     case 'greegree':
@@ -490,8 +490,8 @@ export function loginWords(l: ShortLogin, r: Route): string {
 }
 
 /** The short logins a break holds without stating when each ended, as one phrase. */
-export function groupWords(logins: readonly ShortLogin[], r: Route): string {
-  if (logins.length === 1) return loginWords(logins[0]!, r);
+export function groupWords(logins: readonly ShortLogin[]): string {
+  if (logins.length === 1) return loginWords(logins[0]!);
   const ticks = logins.reduce((s, l) => s + l.ticks + l.unassigned, 0);
   if (logins.every((l) => l.id.startsWith('thieving'))) return `three short logins for the last two pickpockets, ${n(ticks)} ticks`;
   return `${logins.length} short logins, ${n(ticks)} ticks`;

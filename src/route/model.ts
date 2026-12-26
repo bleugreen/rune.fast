@@ -121,21 +121,27 @@ export interface Ledger {
   terms: readonly LedgerTerm[];
 }
 
-export interface Route {
+export interface RouteView {
   tickMs: number;
   finish: number;
   record: number;
+  segments: readonly Pick<Segment, 'kind' | 'from' | 'to'>[];
+  stamps: readonly Stamp[];
+  steps: readonly Step[];
+  breaks: readonly Break[];
+  levelsAt(tick: number): Levels;
+  stepAt(tick: number): Step;
+  justReached(tick: number): Skill | undefined;
+}
+
+export interface Route extends RouteView {
   planTotal: number;
   /** The session clock's ticks, the swarm's own count of its runner sessions. */
   sessionTicks: number;
   segments: readonly Segment[];
   /** The hiscore's tick at each runner launch's login. */
   runAt: readonly number[];
-  /** The 19 skills in the order they reached 99, with the hiscore's stamp for each. */
-  stamps: readonly Stamp[];
-  steps: readonly Step[];
   stretches: readonly Stretch[];
-  breaks: readonly Break[];
   relogs: readonly Relog[];
   logins: readonly ShortLogin[];
   /** Each stamp's drift: the hiscore's tick less the runner's own tick for the same 99. */

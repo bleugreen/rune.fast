@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { fmtInt } from '../lib/numbers';
-import type { Route, Step } from './model';
+import type { RouteView, Step } from './model';
 import { yIn, type Points } from './useReadingTick';
 import styles from './Route.module.css';
 
@@ -12,7 +12,7 @@ const LABEL_GAP = 30;
 
 interface Props {
   step: Step;
-  route: Route;
+  route: RouteView;
   /** The section's reading map, once measured; nothing is drawn before. */
   points: Points | null;
   height: number;
