@@ -1,0 +1,43 @@
+import { fmtInt } from '../lib/numbers';
+import { christmasRoute, scoreUrl, brackets, finish } from '../route/christmas';
+import type { RouteView } from '../route/model';
+import type { StepWords } from '../route/prose';
+import { RouteArticle } from './RouteArticle';
+
+const copy: Record<string, string> = {
+  fire: 'The first hand-off supplied the magic kit for Wind Strike at the chicken coop. The character lit a line of fires at Lumbridge, then enchanted rings. Doric’s quest and the runecrafting unlock came before the route left Falador.',
+  wood: 'The character moved from normal trees to oaks and willows. Bone deliveries let it train Prayer alongside the cutting; this stretch also put Smithing experience on the board before the later bank work.',
+  mine: 'Plague City opened the way to the Ardougne mining band. The character mined iron to 99 before leaving for the gnome quests.',
+  quests: 'Tree Gnome Village and The Grand Tree opened the route to Ape Atoll. Fight Arena gave Thieving experience before the knights, and Dwarf Cannon unlocked the cannon before the combat stretches.',
+  ape: 'The character followed the Monkey Madness disguise and greegree sequence, then went to the Mage Arena to unlock Charge for the spellcasting at the knights.',
+  knights: 'At the Ardougne knights, the character pickpocketed for Thieving while training Magic. A stalled supply hand-off split this stretch across two logins. Fletching continued after the restart.',
+  altar: 'Sea Slug and Fishing Contest supplied Fishing experience before the river. The character finished Runecraft at the altar before leaving for Lumbridge.',
+  fish: 'The character fly-fished from level 78 to 99. That finished Fishing before the short cooking quest and the bank work, which needed their own supplies.',
+  supplies: 'Cook’s Assistant, the dye errands and Druidic Ritual went ahead of the bank skills. The character made progress in Smithing, Crafting and Herblore, then resumed for Cooking. A charged amulet of glory covered the trip to Draynor.',
+  dragon: 'The character worked through the map pieces and sailed to Elvarg. That closed the quest stretch before the bank was cleared and the Slayer kit came in. The plan’s travel price includes the two glory teleports.',
+  slayer: 'Vannaka assigned the tasks and the character used an Abyssal whip. The opening stopped with low Prayer; later, another player cut the same vines and the run stopped again. Slayer reached 99 before the character left for its last course.',
+  agility: 'Agility was the only skill left below 99. The character ran the Wilderness course in short visits. A watcher logged it out when another player came near, and it resumed when the course was clear. Agility reached 99 at 3:43 PM, and the account logged out without a death.',
+};
+
+const opening = [
+  'On Christmas Day, cairn_xmas took all twenty skills to 99 and went to first place on the hiscores, in 11 hours, 5 minutes and 41 seconds. The new Slayer skill contributes most of the additional length.',
+  'As before, the hiscore counts only the ticks spent logged in. This page follows them in order: what the account was doing, why it came then, and what it cost against the plan. It didn’t work alone. Helper accounts brought its supplies, and some of its gear was bought.',
+  <>The bars compare the launch plan or a rehearsal with the runner’s logged ticks. Hatched stretches bracket {brackets.reduce((sum, b) => sum + b.unknown, 0)} scored ticks the log cannot place. The bracket shows where the discrepancy lies, not which ticks inside it are missing. The <a href={scoreUrl}>player’s hiscores</a> give the tick of each 99.</>,
+];
+
+const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmasRoute.steps.map(({spec})=>[spec.id,{
+  body: (s: (typeof christmasRoute.steps)[number]) => {
+    const first = s.startBounds!, last = s.endBounds!;
+    const where = ([lo,hi]: readonly [number,number]) => lo === hi ? fmtInt(lo) : `between ${fmtInt(lo)} and ${fmtInt(hi)}`;
+    return [{p: copy[spec.id]!}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
+  },
+  sources: (s: (typeof christmasRoute.steps)[number]) => ['The scored character’s run log and the player’s official level stamps.',
+    s.comparison ? 'The middle total of three Vannaka rehearsals, recorded before the run.' :
+      'The priced run order at launch, with the run’s fishing and glory settings.'],
+}]));
+export function ChristmasRoutePage() {
+  return <RouteArticle route={christmasRoute} title="The Christmas run"
+    dek="cairn_xmas step by step, on the clock the hiscore keeps."
+    opening={opening} words={words}
+    finish={<>At tick {fmtInt(finish)}, Agility became the last skill to reach 99. The <a href={scoreUrl}>official result</a> records all twenty at 99 and first place on the Maxed leaderboard.</>} />;
+}

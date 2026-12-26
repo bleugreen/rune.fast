@@ -51,8 +51,8 @@ export function Spine({ step, route, points, height }: Props) {
   });
   // A step that begins on the tick of the previous step's last 99 leaves that label alone at its top.
   const startTaken = route.steps[step.index - 1]?.nineties.some((s) => s.tick === step.start) ?? false;
-  const labels: { y: number; at: number; tick: number; text?: string }[] = [
-    ...(startTaken ? [] : [{ y: 0, at: 0, tick: step.start }]),
+  const labels: { y: number; at: number; tick: number; end?: number; text?: string }[] = [
+    ...(startTaken ? [] : [{ y: 0, at: 0, tick: step.start, end: step.startBounds?.[0] }]),
     ...marks.map((m) => ({ ...m, at: m.y })),
   ];
   for (let i = 1; i < labels.length; i++) labels[i]!.at = Math.max(labels[i]!.at, labels[i - 1]!.at + LABEL_GAP);
@@ -85,7 +85,7 @@ export function Spine({ step, route, points, height }: Props) {
       </svg>
       {labels.map((l) => (
         <span key={`${l.tick}-${l.text ?? ''}`} className={l.text ? styles.ninety : styles.startLabel} style={{ top: l.at }}>
-          <span className={styles.labelTick}>{fmtInt(l.tick)}</span>
+          <span className={styles.labelTick}>{l.end !== undefined && l.end !== l.tick ? '≈' : ''}{fmtInt(l.tick)}</span>
           {l.text && <span className={styles.labelText}>{l.text}</span>}
         </span>
       ))}

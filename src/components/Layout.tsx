@@ -54,6 +54,7 @@ function LayoutError() {
 export const NAV = [
   { to: '/', label: 'Story' },
   { to: '/route', label: 'Route' },
+  { to: '/route2', label: 'Route 2' },
   { to: '/tricks', label: 'Tricks' },
   { to: '/cost', label: 'Cost' },
   { to: '/harness', label: 'Harness' },
