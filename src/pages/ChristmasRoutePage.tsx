@@ -15,10 +15,10 @@ const copy: Record<string, string> = {
   quests: 'Tree Gnome Village and The Grand Tree opened the route to Ape Atoll. Fight Arena gave Thieving experience before the knights, and Dwarf Cannon unlocked the cannon before the combat stretches.',
   ape: 'The character followed the Monkey Madness disguise and greegree sequence, then went to the Mage Arena to unlock Charge for the spellcasting at the knights.',
   knights: 'At the Ardougne knights, the character pickpocketed for Thieving while training Magic. A stalled supply hand-off split this stretch across two logins. Fletching continued after the restart.',
-  altar: 'Sea Slug and Fishing Contest supplied Fishing experience before the river. The character finished Runecraft at the body altar before leaving for Lumbridge. Runecraft alone took 2,255 logged ticks, including 696 before the main training block. The log does not explain all of the difference from the plan.',
+  altar: 'Sea Slug and Fishing Contest supplied Fishing experience before the river. The character finished Runecraft at the body altar before leaving for Lumbridge. Runecraft alone took 2,255 logged ticks, including 696 before the main training block.',
   fish: 'The character fly-fished from level 78 to 99. That finished Fishing before the short cooking quest and the bank work, which needed their own supplies.',
-  supplies: 'Cook’s Assistant, the dye errands and Druidic Ritual went ahead of the bank skills. The character made progress in Smithing, Crafting and Herblore, then resumed for Cooking. A charged amulet of glory covered the trip to Draynor. The Crafting log records four kinds of gems; the launch price is for the diamond batch, not the leather-body allowance.',
-  dragon: 'The character worked through the map pieces and sailed to Elvarg. That closed the quest stretch before the bank was cleared and the Slayer kit came in. The plan’s travel price includes the two glory teleports. The logged bar covers the quest alone; the step’s clock also includes the 117-tick trip to Edgeville afterward.',
+  supplies: 'Cook’s Assistant, the dye errands and Druidic Ritual went ahead of the bank skills. The character made progress in Smithing, Crafting and Herblore, then resumed for Cooking. A charged amulet of glory covered the trip to Draynor.',
+  dragon: 'The character worked through the map pieces and sailed to Elvarg. That closed the quest stretch before the bank was cleared and the Slayer kit came in.',
   slayer: 'Vannaka assigned the tasks and the character used an Abyssal whip. The opening stopped with low Prayer; later, another player cut the same vines and the run stopped again. Slayer reached 99 before the character left for its last course.',
   agility: 'Agility was the only skill left below 99. The character ran the Wilderness course in short visits. A watcher logged it out when another player came near, and it resumed when the course was clear. Agility reached 99 at 3:43 PM, and the account logged out without a death.',
 };
@@ -41,7 +41,6 @@ const techniques: Record<string, string> = {
 const opening = [
   'On Christmas Day, cairn_xmas took all twenty skills to 99 and went to first place on the hiscores, in 11 hours, 5 minutes and 41 seconds. The new Slayer skill contributes most of the additional length.',
   'As before, the hiscore counts only the ticks spent logged in. This page follows them in order: what the account was doing, why it came then, and what it cost against the plan. It didn’t work alone. Helper accounts brought its supplies, and some of its gear was bought.',
-  <>The <a href="/route">October route</a> used the same clock. For this run the swarm bought supplies, including bones, ore and potions. The bars compare the launch plan or a rehearsal with the runner’s logged ticks. Hatched stretches bracket {brackets.reduce((sum, b) => sum + b.unknown, 0)} scored ticks the log cannot place. The bracket shows where the discrepancy lies, not which ticks inside it are missing. The <a href={scoreUrl}>player’s hiscores</a> give the tick of each 99.</>,
 ];
 
 /** The step's clips and logged-out breaks in the order they happened. */
@@ -50,15 +49,29 @@ const moments = (s: Step): Block[] => [
   ...s.breaks.map((b, brk) => ({ at: b.from, block: { brk } })),
 ].sort((a, b) => a.at - b.at).map((m) => m.block);
 
+/** The step whose axis is the first to show hatching. */
+const firstHatched = christmasRoute.stepAt(brackets.find((b) => b.unknown > 0)!.a.tick).spec.id;
+
+/** The step's scored bounds, where its logged ticks alone do not give them. */
+function scoredBounds(s: Step): string[] {
+  const first = s.startBounds!, last = s.endBounds!;
+  if (first[0] === first[1] && last[0] === last[1] && last[0] - first[0] === s.took) return [];
+  const where = ([lo, hi]: readonly [number, number]) => lo === hi ? fmtInt(lo) : `between ${fmtInt(lo)} and ${fmtInt(hi)}`;
+  return [`Scored clock: starts ${where(first)}; ends ${where(last)}.`];
+}
+
 const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmasRoute.steps.map(({spec})=>[spec.id,{
-  body: (s: (typeof christmasRoute.steps)[number]) => {
-    const first = s.startBounds!, last = s.endBounds!;
-    const where = ([lo,hi]: readonly [number,number]) => lo === hi ? fmtInt(lo) : `between ${fmtInt(lo)} and ${fmtInt(hi)}`;
-    return [{p: copy[spec.id]!}, ...moments(s), {p: `Technique: ${techniques[spec.id]}`}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
-  },
-  sources: (s: (typeof christmasRoute.steps)[number]) => ['The scored character’s run log and the player’s official level stamps.',
+  body: (s: Step) => [
+    {p: copy[spec.id]!},
+    ...moments(s),
+    ...(spec.id === firstHatched ? [{note: 'Where the line on the left is hatched, the log is missing a few of the ticks the hiscore counted.'}] : []),
+    {p: `Technique: ${techniques[spec.id]}`},
+  ],
+  sources: (s: Step) => ['The scored character’s run log and the player’s official level stamps.',
     s.comparison ? 'The rehearsal with the middle full-run total of three Vannaka rehearsals, recorded before the run.' :
-      'The priced run order at launch, with the run’s fishing and glory settings.'],
+      'The priced run order at launch, with the run’s fishing and glory settings.',
+    ...(spec.id === 'dragon' ? ['The plan’s travel price includes the two glory teleports. The logged bar covers the quest alone; the step’s clock also includes the 117-tick trip to Edgeville afterward.'] : []),
+    ...scoredBounds(s)],
 }]));
 const purchases = [
   ['Abyssal whip', '1', '149,000,000 (exact)', '149.0M'],
