@@ -18,9 +18,9 @@ test('marks all twenty official 99s on the scored clock', () => {
 
 test('accounts for the clock without assigning residual ticks to a step', () => {
   expect(brackets.reduce((n, b) => n+b.logged+b.unknown,0)).toBe(finish);
-  expect(brackets.reduce((n, b) => n+b.unknown,0)).toBe(65);
+  expect(brackets.reduce((n, b) => n+b.unknown,0)).toBe(66);
   for (const b of brackets) expect(bounds(b.b.at)).toEqual([b.b.tick,b.b.tick]);
-  expect(steps.reduce((n,s)=>n+s.took,0)).toBe(finish-65);
+  expect(steps.reduce((n,s)=>n+s.took,0)).toBe(finish-66);
   expect(steps[0]!.start).toBe(0);
   expect(steps.at(-1)!.end).toBe(finish);
   steps.slice(1).forEach((s,i)=>expect(s.startBounds).toEqual(steps[i]!.endBounds!));

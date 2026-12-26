@@ -72,7 +72,7 @@ export function siteMeta(): Readonly<Record<PagePath, PageMeta>> {
       `Route · ${SITE_NAME}`,
       `The record run step by step on the hiscore’s own clock, from tick 0 to ${fmtInt(record.final)}: what each step did, why it went there, and what it cost in ticks.`,
     ),
-    '/route2': page('/route2', `The Christmas run · ${SITE_NAME}`, 'Follow cairn_xmas to 99 in all twenty skills on Christmas Day, one step at a time on the official scored clock.'),
+    '/route2': page('/route2', `Route 2 · ${SITE_NAME}`, 'Follow cairn_xmas to 99 in all twenty skills on Christmas Day, one step at a time on the official scored clock.'),
     '/tricks': page(
       '/tricks',
       `Tricks · ${SITE_NAME}`,

@@ -32,7 +32,7 @@ const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmas
     return [{p: copy[spec.id]!}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
   },
   sources: (s: (typeof christmasRoute.steps)[number]) => ['The scored character’s run log and the player’s official level stamps.',
-    s.comparison ? 'The middle total of three Vannaka rehearsals, recorded before the run.' :
+    s.comparison ? 'The rehearsal with the middle full-run total of three Vannaka rehearsals, recorded before the run.' :
       'The priced run order at launch, with the run’s fishing and glory settings.'],
 }]));
 export function ChristmasRoutePage() {
