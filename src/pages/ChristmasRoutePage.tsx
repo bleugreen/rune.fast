@@ -21,13 +21,13 @@ const copy: Record<string, string> = {
 
 const techniques: Record<string, string> = {
   fire: 'A line of fires, followed by ring enchants at its end.',
-  wood: 'Use a knife on cut logs to clear space, and bury bones while cutting.',
-  mine: 'Mine iron after the Plague City unlock; clear inventory between ore loads.',
+  wood: 'Use a knife on a log to bring the next woodcutting roll forward, and bury bones in the same loop.',
+  mine: 'Between iron rolls, use a knife on a log to bring the next mining roll forward.',
   quests: 'Take the spirit tree from Tree Gnome Village and use hand-offs between quests.',
   ape: 'Use the greegree disguise on Ape Atoll, then unlock Charge at the Mage Arena.',
   knights: 'Pickpocket and cast on the knights in the same stretch; finish the arrow work afterward.',
   altar: 'The body altar, without repeated training relogs.',
-  fish: 'The fly-fishing knife loop: cut fish to keep inventory space open.',
+  fish: 'Between catches, use a knife on a log to bring the next fishing roll forward. Drop the fish to keep inventory space open.',
   supplies: 'A glory teleport to Draynor and separate bank batches for the production skills.',
   dragon: 'Use glory charges for the Edgeville and Draynor legs.',
   slayer: 'Vannaka tasks with an Abyssal whip.',
