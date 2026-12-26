@@ -183,7 +183,7 @@ describe('the Route page', () => {
   });
 
   test('writes no figure into its JSX text', () => {
-    for (const f of ['src/pages/RoutePage.tsx', 'src/route/StepSection.tsx', 'src/route/Break.tsx', 'src/route/Rail.tsx', 'src/route/PlanBars.tsx']) {
+    for (const f of ['src/pages/RoutePage.tsx', 'src/pages/RouteArticle.tsx', 'src/route/StepSection.tsx', 'src/route/Break.tsx', 'src/route/Rail.tsx', 'src/route/PlanBars.tsx']) {
       const runs = [...readFileSync(f, 'utf8').matchAll(/(?<![=\-])>([^<>{}();=[\]]*)</g)].map((r) => r[1]!.trim());
       expect(runs.filter((r) => /\d/.test(r))).toEqual([]);
     }

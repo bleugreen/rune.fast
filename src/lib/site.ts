@@ -17,7 +17,7 @@ export const AUTHOR = { name: 'bleugreen', url: 'https://bleu.green' } as const;
  */
 export const PAGE_ONLY = 'data-page';
 
-export const PAGE_PATHS = ['/', '/route', '/tricks', '/cost', '/harness'] as const;
+export const PAGE_PATHS = ['/', '/route', '/xmas', '/tricks', '/cost', '/harness'] as const;
 export type PagePath = (typeof PAGE_PATHS)[number];
 
 /** Every path that is no page, as the router's catch-all names it: the 'Nothing here' page. */

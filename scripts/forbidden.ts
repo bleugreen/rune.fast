@@ -3,7 +3,7 @@
  * (check-public.ts) and the replay clip scan (world/redact.ts).
  */
 export const FORBIDDEN: ReadonlyArray<readonly [string, RegExp]> = [
-  ['fleet helper or test account', /\bcairn_[a-z][a-z0-9]*/],
+  ['fleet helper or test account', /\bcairn_(?!xmas(?!\w))[a-z][a-z0-9_]*/],
   ['lab account', /\bdr\d{4}[a-z]\b/],
   // The run host's name, not the town: the story says where it sat (Ashburn, Virginia).
   ['machine hostname', /\bbgsrv|\brs-ashburn|\.ts\.net\b|\.local\b/i],

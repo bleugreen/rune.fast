@@ -44,10 +44,16 @@
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
 }
-@media (max-width: 23.75rem) {
+@media (max-width: 28rem) {
   .nav {
-    --nav-gap: var(--space-3);
-    letter-spacing: 0.05em;
+    --nav-gap: var(--space-2);
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-width: 22rem) {
+  .nav {
+    --nav-gap: var(--space-1);
+    letter-spacing: 0;
   }
 }
 

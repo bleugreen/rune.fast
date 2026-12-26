@@ -63,6 +63,8 @@ export interface Break {
   loginTicks: number;
   unassigned: number;
   story: string;
+  label?: string;
+  tickBounds?: readonly [number, number];
 }
 
 /**
@@ -85,6 +87,11 @@ export interface Step {
   took: number;
   /** The run order's figure for the step: its rows, with what each row leaves to the scenario rows. */
   planned: number;
+  comparison?: 'Rehearsal';
+  actualLabel?: 'Logged';
+  comparisonTicks?: number;
+  startBounds?: readonly [number, number];
+  endBounds?: readonly [number, number];
   rows: readonly PlanRow[];
   /** Of `took`, ticks in runner sessions, in short logins, and unassigned. */
   composition: { session: number; login: number; unassigned: number };
@@ -120,21 +127,27 @@ export interface Ledger {
   terms: readonly LedgerTerm[];
 }
 
-export interface Route {
+export interface RouteView {
   tickMs: number;
   finish: number;
   record: number;
+  segments: readonly Pick<Segment, 'kind' | 'from' | 'to'>[];
+  stamps: readonly Stamp[];
+  steps: readonly Step[];
+  breaks: readonly Break[];
+  levelsAt(tick: number): Levels;
+  stepAt(tick: number): Step;
+  justReached(tick: number): Skill | undefined;
+}
+
+export interface Route extends RouteView {
   planTotal: number;
   /** The session clock's ticks, the swarm's own count of its runner sessions. */
   sessionTicks: number;
   segments: readonly Segment[];
   /** The hiscore's tick at each runner launch's login. */
   runAt: readonly number[];
-  /** The 19 skills in the order they reached 99, with the hiscore's stamp for each. */
-  stamps: readonly Stamp[];
-  steps: readonly Step[];
   stretches: readonly Stretch[];
-  breaks: readonly Break[];
   relogs: readonly Relog[];
   logins: readonly ShortLogin[];
   /** Each stamp's drift: the hiscore's tick less the runner's own tick for the same 99. */
@@ -256,7 +269,7 @@ export function buildRoute(log: RouteLog, plan: RoutePlan, timeline: Timeline): 
   for (const s of stamps) if (!logged.has(s.skill)) ups.get(s.skill)!.push([s.tick, 99]);
   for (const xs of ups.values()) xs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const levelsAt = (tick: number): Levels => {
-    const out = {} as Record<Skill, number>;
+    const out = { Slayer: START_LEVEL('Slayer') } as Record<Skill, number>;
     for (const s of SKILLS) {
       let level = START_LEVEL(s);
       for (const [t, l] of ups.get(s)!) {

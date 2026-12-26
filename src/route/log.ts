@@ -33,7 +33,8 @@ export const SKILLS = [
   'Thieving',
   'Runecraft',
 ] as const;
-export type Skill = (typeof SKILLS)[number];
+export const CHRISTMAS_SKILLS = [...SKILLS, 'Slayer'] as const;
+export type Skill = (typeof CHRISTMAS_SKILLS)[number];
 
 /** The top level of every skill. */
 export const MAX_LEVEL = 99;
