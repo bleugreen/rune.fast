@@ -142,7 +142,7 @@ describe('each page’s built head', () => {
   });
 
   test('each page has its own file, where Pages serves it without a redirect', () => {
-    expect(PAGE_PATHS.map(pageFile)).toEqual(['index.html', 'route.html', 'route2.html', 'tricks.html', 'cost.html', 'harness.html']);
+    expect(PAGE_PATHS.map(pageFile)).toEqual(['index.html', 'route.html', 'xmas.html', 'tricks.html', 'cost.html', 'harness.html']);
   });
 
   test('a head tag marked for one page stays in that page’s HTML only', () => {

@@ -19,7 +19,7 @@ export function siteRouteTree(): RouteObject[] {
   return siteRoutes([
     { index: true, element: <StoryPage /> },
     { path: 'route', lazy: async () => ({ Component: (await import('./pages/RoutePage')).RoutePage }) },
-    { path: 'route2', lazy: async () => ({ Component: (await import('./pages/ChristmasRoutePage')).ChristmasRoutePage }) },
+    { path: 'xmas', lazy: async () => ({ Component: (await import('./pages/ChristmasRoutePage')).ChristmasRoutePage }) },
     { path: 'tricks', lazy: async () => ({ Component: (await import('./pages/TricksPage')).TricksPage }) },
     { path: 'cost', lazy: async () => ({ Component: (await import('./pages/CostPage')).CostPage }) },
     { path: 'harness', lazy: async () => ({ Component: (await import('./pages/HarnessPage')).HarnessPage }) },

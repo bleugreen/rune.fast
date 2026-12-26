@@ -1,4 +1,8 @@
 import { expect, test } from 'bun:test';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { ChristmasRoutePage } from '../pages/ChristmasRoutePage';
 import { bounds, brackets, christmasRoute as route, finish, steps } from './christmas';
 
 test('marks all twenty official 99s on the scored clock', () => {
@@ -27,4 +31,25 @@ test('accounts for the clock without assigning residual ticks to a step', () => 
   const rows = steps.flatMap(s=>s.spec.rows);
   expect(rows.length).toBe(new Set(rows).size);
   expect(steps.find(s=>s.spec.id==='slayer')!.took).toBeGreaterThan((finish-35787)/2);
+});
+
+test('prices the body altar and knight top-ups, and compares Dragon Slayer without its outbound leg', () => {
+  const step = (id: string) => steps.find(s => s.spec.id === id)!;
+  expect(step('altar').planned).toBe(2144.5);
+  expect(step('knights').planned).toBe(2126);
+  expect(step('dragon').planned).toBe(1210.8);
+  expect(step('dragon').comparisonTicks).toBe(1217);
+  expect(step('dragon').took - step('dragon').comparisonTicks!).toBe(117);
+});
+
+test('draws all nine logout holds within their scored ranges', () => {
+  const html = renderToStaticMarkup(h(MemoryRouter, {initialEntries:['/xmas']}, h(ChristmasRoutePage)));
+  const holds = [...html.matchAll(/data-from="(\d+)" data-to="\1"/g)].map(m => Number(m[1]));
+  expect(holds).toEqual(route.breaks.map(b => b.tick));
+  expect(holds).toHaveLength(9);
+  expect(holds[1]).toBeLessThan(29573);
+  for (const b of route.breaks) {
+    expect(b.tick).toBeGreaterThanOrEqual(b.tickBounds![0]);
+    expect(b.tick).toBeLessThanOrEqual(b.tickBounds![1]);
+  }
 });

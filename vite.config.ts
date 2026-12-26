@@ -65,7 +65,7 @@ function story(): Plugin {
 const PAGE_CHUNKS: Readonly<Record<PrerenderedPath, string>> = {
   '/': '/data/tree.json',
   '/route': '/src/pages/RoutePage.tsx',
-  '/route2': '/src/pages/ChristmasRoutePage.tsx',
+  '/xmas': '/src/pages/ChristmasRoutePage.tsx',
   '/tricks': '/src/pages/TricksPage.tsx',
   '/cost': '/src/pages/CostPage.tsx',
   '/harness': '/src/pages/HarnessPage.tsx',
