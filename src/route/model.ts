@@ -89,6 +89,7 @@ export interface Step {
   planned: number;
   comparison?: 'Rehearsal';
   actualLabel?: 'Logged';
+  comparisonTicks?: number;
   startBounds?: readonly [number, number];
   endBounds?: readonly [number, number];
   rows: readonly PlanRow[];

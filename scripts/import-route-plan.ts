@@ -72,7 +72,7 @@ function table(rev: string, scenarioChecked: boolean): { rows: PlanRow[]; text: 
       /^[^\d]{0,12}?(\d[\d,]*(?:\.\d+)?)\**\s*((?:[mier](?:-demo)?)(?:\/[mier])*)?(?![\w])/.exec(c[6]!) ??
       fail(`${rev}:${i + 1} ${id}: no expected figure in '${c[6]!.slice(0, 60)}'`);
     const b = NUMBER.exec(c[7]!);
-    const scenario = scenarioChecked ? (SCENARIO[id] ?? []) : [];
+    const scenario = (scenarioChecked || (christmas && (id === 'S18' || id === 'S21'))) ? (SCENARIO[id] ?? []) : [];
     for (const s of scenario) if (!line.includes(s.says)) fail(`${rev}:${i + 1} ${id} no longer says '${s.says}'`);
     rows.push({
       id,

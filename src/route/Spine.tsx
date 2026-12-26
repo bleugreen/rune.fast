@@ -52,10 +52,10 @@ export function Spine({ step, route, points, height }: Props) {
   // A step that begins on the tick of the previous step's last 99 leaves that label alone at its top.
   const startTaken = route.steps[step.index - 1]?.nineties.some((s) => s.tick === step.start) ?? false;
   const labels: { y: number; at: number; tick: number; end?: number; text?: string }[] = [
-    ...(startTaken ? [] : [{ y: 0, at: 0, tick: step.start, end: step.startBounds?.[0] }]),
+    ...(startTaken || (step.startBounds && step.startBounds[0] !== step.startBounds[1]) ? [] : [{ y: 0, at: 0, tick: step.start, end: step.startBounds?.[0] }]),
     ...marks.map((m) => ({ ...m, at: m.y })),
   ];
-  for (let i = 1; i < labels.length; i++) labels[i]!.at = Math.max(labels[i]!.at, labels[i - 1]!.at + LABEL_GAP);
+  for (let i = 1; i < labels.length; i++) labels[i]!.at = Math.max(labels[i]!.at, labels[i - 1]!.at + (step.startBounds && window.matchMedia('(max-width: 63.999rem)').matches ? 62 : LABEL_GAP));
 
   return (
     <div className={styles.spine} aria-hidden="true">

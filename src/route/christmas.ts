@@ -72,13 +72,15 @@ export const steps: Step[] = specs.map(([id,title,prefix,ids],index) => {
     if (!row) throw Error('Missing launch price: ' + id);
     return row;
   }) : [];
+  const excludedLeg = id === 'dragon' ? log.steps.find(s => s.label.startsWith('T26-28')) : undefined;
+  const comparisonTicks = excludedLeg ? last-first-(excludedLeg.end-excludedLeg.start) : undefined;
   const delta = id === 'supplies' ? -44.3 : id === 'dragon' ? -117.8 : 0;
-  const planned = rows.length ? Math.round((rows.reduce((n,r) => n+r.expected,0)+delta)*10)/10 : id === 'slayer' ? 62185 : 3823;
+  const planned = rows.length ? Math.round((rows.reduce((n,r) => n+r.expected+r.scenario.reduce((m,x)=>m+x.ticks,0),0)+delta)*10)/10 : id === 'slayer' ? 62185 : 3823;
   const stretch = index < 5 ? {id:'start', numeral:'I', title:'Quests and early levels'} :
     index < 10 ? {id:'middle', numeral:'II', title:'The road to combat'} : {id:'finish', numeral:'III', title:'Slayer and the finish'};
   const trains = [...new Set(log.levels.filter(([, , r,t]) => ordinal(r,t)>first && ordinal(r,t)<=last).map(([s]) => s))];
   return { spec:{id,title,from:{run:0,label:prefix},rows:rows.map(r=>r.id),stretch:stretch.id,trains,tricks:[],clips:[]},
-    index,stretch,start,end,startBounds,endBounds,took:last-first,planned,rows,actualLabel:'Logged',
+    index,stretch,start,end,startBounds,endBounds,took:last-first,planned,rows,actualLabel:'Logged',comparisonTicks,
     comparison:rows.length ? undefined : 'Rehearsal', composition:{session:last-first,login:0,unassigned:0},
     levelsFrom:levelsAt(start),levelsTo:levelsAt(end),nineties:stamps.filter(s=>s.tick>start&&s.tick<=end),
     breaks:breaks.filter((_,i)=>starts[i+1]!>first&&starts[i+1]!<=last),relogs:[] };
