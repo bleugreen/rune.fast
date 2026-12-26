@@ -50,6 +50,7 @@ export function Break({ brk, story, planned }: Props) {
   return (
     <aside id={`logged-out-${brk.index + 1}`} className={styles.break} aria-label="Logged out">
       {lines}
+      {brk.label && <p className={styles.breakLink}>{brk.label}</p>}
       {!planned && story && (
         <p className={styles.breakLink}>
           <Link to={`/#${story.id}`}>What happened: the story, {story.title} →</Link>

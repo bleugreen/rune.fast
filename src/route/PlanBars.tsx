@@ -10,16 +10,17 @@ const pct = (x: number, of: number) => `${(100 * x) / of}%`;
  */
 export function PlanBars({ step }: { step: Step }) {
   const comparison = step.comparison ?? 'Planned';
+  const actual = step.actualLabel ?? 'Took';
   const max = Math.max(step.planned, step.took);
   const { session, login, unassigned } = step.composition;
   return (
-    <div className={styles.plan} role="img" aria-label={`${comparison} ${fmtInt(step.planned)} ticks, took ${fmtInt(step.took)}`}>
+    <div className={styles.plan} role="img" aria-label={`${comparison} ${fmtInt(step.planned)} ticks, ${actual.toLowerCase()} ${fmtInt(step.took)}`}>
       <span>{comparison}</span>
       <span className={styles.bar}>
         <i className={styles.planned} style={{ width: pct(step.planned, max) }} />
       </span>
       <span className={styles.figure}>{fmtInt(Math.round(step.planned))}</span>
-      <span>Took</span>
+      <span>{actual}</span>
       <span className={styles.bar}>
         <i className={styles.tookSession} style={{ width: pct(session, max) }} />
         {login !== 0 && <i className={styles.tookLogin} style={{ left: pct(session, max), width: pct(login, max) }} />}

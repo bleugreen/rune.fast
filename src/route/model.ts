@@ -63,6 +63,8 @@ export interface Break {
   loginTicks: number;
   unassigned: number;
   story: string;
+  label?: string;
+  tickBounds?: readonly [number, number];
 }
 
 /**
@@ -86,6 +88,9 @@ export interface Step {
   /** The run order's figure for the step: its rows, with what each row leaves to the scenario rows. */
   planned: number;
   comparison?: 'Rehearsal';
+  actualLabel?: 'Logged';
+  startBounds?: readonly [number, number];
+  endBounds?: readonly [number, number];
   rows: readonly PlanRow[];
   /** Of `took`, ticks in runner sessions, in short logins, and unassigned. */
   composition: { session: number; login: number; unassigned: number };
