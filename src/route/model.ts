@@ -257,7 +257,7 @@ export function buildRoute(log: RouteLog, plan: RoutePlan, timeline: Timeline): 
   for (const s of stamps) if (!logged.has(s.skill)) ups.get(s.skill)!.push([s.tick, 99]);
   for (const xs of ups.values()) xs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const levelsAt = (tick: number): Levels => {
-    const out = {} as Record<Skill, number>;
+    const out = { Slayer: START_LEVEL('Slayer') } as Record<Skill, number>;
     for (const s of SKILLS) {
       let level = START_LEVEL(s);
       for (const [t, l] of ups.get(s)!) {
