@@ -19,17 +19,32 @@ const copy: Record<string, string> = {
   agility: 'Agility was the only skill left below 99. The character ran the Wilderness course in short visits. A watcher logged it out when another player came near, and it resumed when the course was clear. Agility reached 99 at 3:43 PM, and the account logged out without a death.',
 };
 
+const techniques: Record<string, string> = {
+  fire: 'A line of fires, followed by ring enchants at its end.',
+  wood: 'Use a knife on cut logs to clear space, and bury bones while cutting.',
+  mine: 'Mine iron after the Plague City unlock; clear inventory between ore loads.',
+  quests: 'Take the spirit tree from Tree Gnome Village and use hand-offs between quests.',
+  ape: 'Use the greegree disguise on Ape Atoll, then unlock Charge at the Mage Arena.',
+  knights: 'Pickpocket and cast on the knights in the same stretch; finish the arrow work afterward.',
+  altar: 'The body altar, without repeated training relogs.',
+  fish: 'The fly-fishing knife loop: cut fish to keep inventory space open.',
+  supplies: 'A glory teleport to Draynor and separate bank batches for the production skills.',
+  dragon: 'Use glory charges for the Edgeville and Draynor legs.',
+  slayer: 'Vannaka tasks with an Abyssal whip.',
+  agility: 'Repeat Wilderness course laps, logging out when the watcher flags an approaching player.',
+};
+
 const opening = [
   'On Christmas Day, cairn_xmas took all twenty skills to 99 and went to first place on the hiscores, in 11 hours, 5 minutes and 41 seconds. The new Slayer skill contributes most of the additional length.',
   'As before, the hiscore counts only the ticks spent logged in. This page follows them in order: what the account was doing, why it came then, and what it cost against the plan. It didn’t work alone. Helper accounts brought its supplies, and some of its gear was bought.',
-  <>The bars compare the launch plan or a rehearsal with the runner’s logged ticks. Hatched stretches bracket {brackets.reduce((sum, b) => sum + b.unknown, 0)} scored ticks the log cannot place. The bracket shows where the discrepancy lies, not which ticks inside it are missing. The <a href={scoreUrl}>player’s hiscores</a> give the tick of each 99.</>,
+  <>The <a href="/route">October route</a> used the same clock. For this run the swarm bought supplies, including bones, ore and potions. The bars compare the launch plan or a rehearsal with the runner’s logged ticks. Hatched stretches bracket {brackets.reduce((sum, b) => sum + b.unknown, 0)} scored ticks the log cannot place. The bracket shows where the discrepancy lies, not which ticks inside it are missing. The <a href={scoreUrl}>player’s hiscores</a> give the tick of each 99.</>,
 ];
 
 const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmasRoute.steps.map(({spec})=>[spec.id,{
   body: (s: (typeof christmasRoute.steps)[number]) => {
     const first = s.startBounds!, last = s.endBounds!;
     const where = ([lo,hi]: readonly [number,number]) => lo === hi ? fmtInt(lo) : `between ${fmtInt(lo)} and ${fmtInt(hi)}`;
-    return [{p: copy[spec.id]!}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
+    return [{p: copy[spec.id]!}, ...s.breaks.map((_, brk) => ({brk})), {p: `Technique: ${techniques[spec.id]}`}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
   },
   sources: (s: (typeof christmasRoute.steps)[number]) => ['The scored character’s run log and the player’s official level stamps.',
     s.comparison ? 'The rehearsal with the middle full-run total of three Vannaka rehearsals, recorded before the run.' :

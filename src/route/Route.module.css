@@ -399,6 +399,7 @@
   white-space: nowrap;
 }
 .mini {
+  grid-template-columns: repeat(19, minmax(0, 1fr));
   list-style: none;
   margin: var(--space-1) 0 0;
   padding: 0;

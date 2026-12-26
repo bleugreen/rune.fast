@@ -88,7 +88,7 @@ export function Strip({ route }: { route: RouteView }) {
           <span className={styles.stripStepName}>{state.step.spec.title}</span> <span aria-hidden="true">{open ? '▴' : '▾'}</span>
         </button>
       </div>
-      <ol className={styles.mini} style={{ gridTemplateColumns: `repeat(${route.stamps.length}, minmax(0, 1fr))` }} aria-hidden="true">
+      <ol className={styles.mini} style={route.stamps.length === 19 ? undefined : { gridTemplateColumns: `repeat(${route.stamps.length}, minmax(0, 1fr))` }} aria-hidden="true">
         {route.stamps.map(({ skill }) => (
           <li key={skill} className={skillClass(state, skill)}>
             <i style={{ transform: `scaleY(${state.levels[skill] / 99})` }} />
