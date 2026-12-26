@@ -67,7 +67,7 @@ const purchases = [
 
 function Purchases() {
   return (
-    <figure className={figure.figure}>
+    <figure className={`${figure.figure} ${styles.purchaseFigure}`}>
       <figcaption className={figure.caption}>
         <span className={figure.chartTitle} id="purchase-title">What was bought</span>
         <span className={figure.chartSub}>
