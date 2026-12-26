@@ -9,11 +9,12 @@ const pct = (x: number, of: number) => `${(100 * x) / of}%`;
  * ink where a runner session holds them, mid-grey for short logins, and hatched where no log holds them.
  */
 export function PlanBars({ step }: { step: Step }) {
+  const comparison = step.comparison ?? 'Planned';
   const max = Math.max(step.planned, step.took);
   const { session, login, unassigned } = step.composition;
   return (
-    <div className={styles.plan} role="img" aria-label={`Planned ${fmtInt(step.planned)} ticks, took ${fmtInt(step.took)}`}>
-      <span>Planned</span>
+    <div className={styles.plan} role="img" aria-label={`${comparison} ${fmtInt(step.planned)} ticks, took ${fmtInt(step.took)}`}>
+      <span>{comparison}</span>
       <span className={styles.bar}>
         <i className={styles.planned} style={{ width: pct(step.planned, max) }} />
       </span>

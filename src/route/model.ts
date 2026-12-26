@@ -85,6 +85,7 @@ export interface Step {
   took: number;
   /** The run order's figure for the step: its rows, with what each row leaves to the scenario rows. */
   planned: number;
+  comparison?: 'Rehearsal';
   rows: readonly PlanRow[];
   /** Of `took`, ticks in runner sessions, in short logins, and unassigned. */
   composition: { session: number; login: number; unassigned: number };
