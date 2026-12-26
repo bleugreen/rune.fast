@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { timeline } from '../data/timeline';
 import { parseUtc } from '../lib/time';
 import { route } from '../route/data';
 import { MAX_LEVEL } from '../route/log';
-import { finishWords, opening, WORDS, type OpeningFacts } from '../route/prose';
+import type { Route } from '../route/model';
+import { finishWords, opening, WORDS, type OpeningFacts, type StepWords } from '../route/prose';
 import { Rail, Strip } from '../route/Rail';
 import { StepSection } from '../route/StepSection';
 import { ClockContext, ReadingClock } from '../route/useReadingTick';
@@ -28,10 +29,43 @@ export function openingFacts(t: Timeline): OpeningFacts {
 }
 
 export function RoutePage() {
-  const clock = useMemo(() => new ReadingClock(route.finish), []);
   const facts = useMemo(() => openingFacts(timeline), []);
   const storyTitles = useMemo(() => new Map(storySections(story).map((s) => [s.id, s.title])), []);
-  const finish = finishWords(route);
+  return (
+    <RouteArticle
+      route={route}
+      title="The route"
+      dek={`${facts.name} step by step, on the clock the hiscore keeps.`}
+      opening={opening(route, facts)}
+      words={WORDS}
+      storyTitles={storyTitles}
+      plannedBreaks={PLANNED_BREAKS}
+      finish={finishWords(route)}
+      finishDetail={
+        <figure className={styles.record}>
+          <TicksLadder record={{ label: 'The previous record', ticks: route.record }} run={{ label: facts.name, ticks: route.finish }} />
+        </figure>
+      }
+    />
+  );
+}
+
+interface RouteArticleProps {
+  route: Route;
+  title: string;
+  dek: string;
+  opening: readonly ReactNode[];
+  words: Readonly<Record<string, StepWords>>;
+  storyTitles?: ReadonlyMap<string, string>;
+  plannedBreaks?: ReadonlySet<number>;
+  finish: ReactNode;
+  finishDetail?: ReactNode;
+}
+
+export function RouteArticle({
+  route, title, dek, opening, words, storyTitles, plannedBreaks, finish, finishDetail,
+}: RouteArticleProps) {
+  const clock = useMemo(() => new ReadingClock(route.finish), [route]);
 
   return (
     <ClockContext.Provider value={clock}>
@@ -42,9 +76,9 @@ export function RoutePage() {
         <div className={styles.grid}>
           <div className={styles.flow}>
             <header className={styles.head}>
-              <h1 className={styles.title}>The route</h1>
-              <p className={styles.dek}>{facts.name} step by step, on the clock the hiscore keeps.</p>
-              {opening(route, facts).map((text, i) => (
+              <h1 className={styles.title}>{title}</h1>
+              <p className={styles.dek}>{dek}</p>
+              {opening.map((text, i) => (
                 <p key={i} className={styles.prose}>
                   {text}
                 </p>
@@ -56,9 +90,9 @@ export function RoutePage() {
                 key={s.spec.id}
                 step={s}
                 route={route}
-                words={WORDS[s.spec.id]!}
+                words={words[s.spec.id]!}
                 storyTitles={storyTitles}
-                planned={PLANNED_BREAKS}
+                planned={plannedBreaks}
               />
             ))}
 
@@ -68,9 +102,7 @@ export function RoutePage() {
                 {`${route.stamps.at(-1)!.skill} ${MAX_LEVEL}, and the record`}
               </h2>
               <p className={styles.prose}>{finish}</p>
-              <figure className={styles.record}>
-                <TicksLadder record={{ label: 'The previous record', ticks: route.record }} run={{ label: facts.name, ticks: route.finish }} />
-              </figure>
+              {finishDetail}
             </section>
           </div>
           <aside className={styles.railCol} aria-label="Where the run is">

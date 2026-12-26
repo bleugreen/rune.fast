@@ -15,9 +15,9 @@ interface Props {
   step: Step;
   route: Route;
   words: StepWords;
-  storyTitles: ReadonlyMap<string, string>;
+  storyTitles?: ReadonlyMap<string, string>;
   /** Breaks that are planned logouts, by their index in the route. */
-  planned: ReadonlySet<number>;
+  planned?: ReadonlySet<number>;
 }
 
 const trickName = (id: string) => TRICKS.find((t) => t.id === id)?.name ?? id;
@@ -72,7 +72,7 @@ export function StepSection({ step, route, words, storyTitles, planned }: Props)
 
   const renderBreak = (i: number) => {
     const b = step.breaks[i]!;
-    return <Break key={`brk-${i}`} brk={b} route={route} story={{ id: b.story, title: storyTitles.get(b.story) ?? '' }} planned={planned.has(b.index)} />;
+    return <Break key={`brk-${i}`} brk={b} route={route} story={storyTitles ? { id: b.story, title: storyTitles.get(b.story) ?? '' } : undefined} planned={planned?.has(b.index)} />;
   };
 
   return (

@@ -8,7 +8,7 @@ interface Props {
   brk: BreakModel;
   route: Route;
   /** The story section it links to: its anchor and its heading. */
-  story: { id: string; title: string };
+  story?: { id: string; title: string };
   /** A logout the plan made, which has no stop for the story to tell. */
   planned?: boolean;
 }
@@ -51,7 +51,7 @@ export function Break({ brk, route, story, planned }: Props) {
   return (
     <aside id={`logged-out-${brk.index + 1}`} className={styles.break} aria-label="Logged out">
       {lines}
-      {!planned && (
+      {!planned && story && (
         <p className={styles.breakLink}>
           <Link to={`/#${story.id}`}>What happened: the story, {story.title} →</Link>
         </p>
