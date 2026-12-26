@@ -85,7 +85,7 @@ export function Spine({ step, route, points, height }: Props) {
       </svg>
       {labels.map((l) => (
         <span key={`${l.tick}-${l.text ?? ''}`} className={l.text ? styles.ninety : styles.startLabel} style={{ top: l.at }}>
-          <span className={styles.labelTick}>{l.end !== undefined && l.end !== l.tick ? '≈' : ''}{fmtInt(l.tick)}</span>
+          <span className={styles.labelTick}>{l.end !== undefined && l.end !== l.tick ? `${fmtInt(l.end)}–${fmtInt(l.tick)}` : fmtInt(l.tick)}</span>
           {l.text && <span className={styles.labelText}>{l.text}</span>}
         </span>
       ))}

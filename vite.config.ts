@@ -21,6 +21,8 @@ const PROJECTIONS: ReadonlyArray<readonly [string, (raw: never) => unknown]> = [
   ['/data/harness.json', projectHarness],
   ['/data/route-log.json', projectRouteLog],
   ['/data/route-plan.json', projectRoutePlan],
+  ['/data/route2-log.json', projectRouteLog],
+  ['/data/route2-plan.json', projectRoutePlan],
   ['/data/tree.json', projectTree],
 ];
 
@@ -63,6 +65,7 @@ function story(): Plugin {
 const PAGE_CHUNKS: Readonly<Record<PrerenderedPath, string>> = {
   '/': '/data/tree.json',
   '/route': '/src/pages/RoutePage.tsx',
+  '/route2': '/src/pages/ChristmasRoutePage.tsx',
   '/tricks': '/src/pages/TricksPage.tsx',
   '/cost': '/src/pages/CostPage.tsx',
   '/harness': '/src/pages/HarnessPage.tsx',

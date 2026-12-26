@@ -3,7 +3,7 @@ import prices from '../../data/route2-plan.json';
 import { CHRISTMAS_SKILLS, type RouteLog, type Skill } from './log';
 import type { Break, Levels, RouteView, Step } from './model';
 
-export const log: RouteLog = raw as RouteLog;
+export const log: RouteLog = raw as unknown as RouteLog;
 export const scoreUrl = 'https://rs-sdk.maxbittker.com/hiscores/player/cairn_xmas?profile=main';
 export const finish = log.hiscore.overall;
 const starts = log.sessions.filter(s => !s.start).map(s =>

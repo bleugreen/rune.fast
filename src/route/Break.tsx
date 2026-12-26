@@ -31,7 +31,7 @@ export function Break({ brk, story, planned }: Props) {
       ];
     }
     const out = (
-      <p key={i} className={styles.breakOut} data-from={cursor} data-to={cursor}>
+      <p key={i} className={styles.breakOut} data-from={brk.tickBounds && brk.tickBounds[0] !== brk.tickBounds[1] ? undefined : cursor} data-to={cursor}>
         <b>Logged out {fmtDuration(part.to - part.from)}</b>, {clockTime(part.from)} to {clockTime(part.to)}
         {planned ? ', a planned logout between steps' : ''}
       </p>
