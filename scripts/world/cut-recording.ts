@@ -111,6 +111,8 @@ const CUTS: readonly Cut[] = [
     from: '2026-12-25T11:17:27.000Z',
     to: '2026-12-25T11:17:42.000Z',
     poster: '2026-12-25T11:17:41.000Z',
+    // The view pans over cobbles: at 22 the cut is 6.3 MB.
+    crf: 27,
   },
   {
     // The first iron at Ardougne, the ore dropped where it is mined.
@@ -119,6 +121,8 @@ const CUTS: readonly Cut[] = [
     from: '2026-12-25T11:51:47.000Z',
     to: '2026-12-25T11:52:02.000Z',
     poster: '2026-12-25T11:51:53.000Z',
+    // At 22, 3.08 MB.
+    crf: 23,
   },
   {
     // The cannon set down part by part, and its first shots.
@@ -129,7 +133,7 @@ const CUTS: readonly Cut[] = [
     poster: '2026-12-25T12:40:01.900Z',
   },
   {
-    // Kolodion's fourth form falls and his last appears.
+    // One of Kolodion's forms falls and the black demon appears.
     id: 'xmas-kolodion',
     recording: 'christmas',
     from: '2026-12-25T13:13:02.000Z',
@@ -185,6 +189,8 @@ const CUTS: readonly Cut[] = [
     from: '2026-12-25T23:43:11.000Z',
     to: '2026-12-25T23:43:25.500Z',
     poster: '2026-12-25T23:43:23.000Z',
+    // The view follows the lap: at 22, 3.8 MB.
+    crf: 25,
   },
 ];
 
