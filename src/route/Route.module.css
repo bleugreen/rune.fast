@@ -53,6 +53,12 @@
   hanging-punctuation: first;
   text-wrap: pretty;
 }
+.note {
+  font-family: var(--font-sans);
+  font-size: var(--label-lg);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
 .clip {
   margin: var(--space-2) 0;
 }

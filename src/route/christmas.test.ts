@@ -86,3 +86,17 @@ test('draws all nine logout holds within their scored ranges', () => {
     expect(b.tick).toBeLessThanOrEqual(b.tickBounds![1]);
   }
 });
+
+test('explains the hatching once, where it first shows, and keeps scored bounds in the sources', () => {
+  const html = renderToStaticMarkup(h(MemoryRouter, {initialEntries:['/xmas']}, h(ChristmasRoutePage)));
+  expect(html.match(/hatched/g)).toHaveLength(1);
+  const firstHatch = route.segments.find(s => s.kind === 'unassigned')!.from;
+  const section = html.split('<section id="').find(s => s.includes('hatched'))!;
+  expect(section.startsWith(`${route.stepAt(firstHatch).spec.id}"`)).toBe(true);
+
+  const prose = html.replace(/<details[\s\S]*?<\/details>/g, '');
+  for (const s of ['Scored clock:', 'The logged bar covers']) {
+    expect(html).toContain(s);
+    expect(prose).not.toContain(s);
+  }
+});

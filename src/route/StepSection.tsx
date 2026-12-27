@@ -100,6 +100,12 @@ export function StepSection<R extends RouteView>({ step, route, words, storyTitl
                 {b.p}
               </p>
             );
+          if ('note' in b)
+            return (
+              <p key={i} className={styles.note}>
+                {b.note}
+              </p>
+            );
           if ('clip' in b) return <Clip key={i} clip={clipById(b.clip)} className={styles.clip} />;
           return renderBreak(b.brk);
         })}

@@ -10,8 +10,8 @@ import type { Break, Route, RouteView, ShortLogin, Step } from './model';
  * on any other number.
  */
 
-/** A paragraph, a clip from data/clips.json, or one of the step's logged-out breaks, by its index in the step. */
-export type Block = { p: string } | { clip: string } | { brk: number };
+/** A paragraph, a small note on the drawing beside it, a clip from data/clips.json, or one of the step's logged-out breaks, by its index in the step. */
+export type Block = { p: string } | { note: string } | { clip: string } | { brk: number };
 
 export interface StepWords<R extends RouteView = Route> {
   body(s: Step, r: R): Block[];
