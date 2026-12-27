@@ -299,6 +299,206 @@
     }
   },
   {
+    "id": "xmas-fires",
+    "kind": "video",
+    "src": "clips/xmas-fires.4ddfa9a6.mp4",
+    "bytes": 2998480,
+    "poster": "/clips/xmas-fires.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Fires go up along two rows of logs already laid on the path at Lumbridge, Firemaking 15 to 39 in fifteen seconds.",
+    "recorded": [
+      "2026-12-25T11:17:27.000Z",
+      "2026-12-25T11:17:42.000Z"
+    ],
+    "step": "Firemaking, on the line of fires",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-iron",
+    "kind": "video",
+    "src": "clips/xmas-iron.265a4872.mp4",
+    "bytes": 2678645,
+    "poster": "/clips/xmas-iron.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The first iron at Ardougne: the character moves from rock to rock and drops the ore where it stands, Mining 64 to 66.",
+    "recorded": [
+      "2026-12-25T11:51:47.000Z",
+      "2026-12-25T11:52:02.000Z"
+    ],
+    "step": "Mining at Ardougne",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-cannon",
+    "kind": "video",
+    "src": "clips/xmas-cannon.6efdbe89.mp4",
+    "bytes": 1081035,
+    "poster": "/clips/xmas-cannon.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The cannon goes up among the Wilderness spiders, base, stand, barrels and furnace. Its first shots take Ranged from 1 to 25.",
+    "recorded": [
+      "2026-12-25T12:39:48.000Z",
+      "2026-12-25T12:40:03.000Z"
+    ],
+    "step": "The cannon, after Dwarf Cannon",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-kolodion",
+    "kind": "video",
+    "src": "clips/xmas-kolodion.2aaafa72.mp4",
+    "bytes": 729197,
+    "poster": "/clips/xmas-kolodion.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The Mage Arena fight: one of Kolodion’s forms falls, and he comes back as a black demon.",
+    "recorded": [
+      "2026-12-25T13:13:02.000Z",
+      "2026-12-25T13:13:17.000Z"
+    ],
+    "step": "The Mage Arena, before the knights",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-knights",
+    "kind": "video",
+    "src": "clips/xmas-knights.4cdd27d2.mp4",
+    "bytes": 1060799,
+    "poster": "/clips/xmas-knights.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Between the knight’s stuns the character casts Charge until Magic reaches 99, then turns to arrows: Fletching reaches 48 within seconds.",
+    "recorded": [
+      "2026-12-25T13:29:23.000Z",
+      "2026-12-25T13:29:38.000Z"
+    ],
+    "step": "Pickpocketing and casting at the knights",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-altar",
+    "kind": "video",
+    "src": "clips/xmas-altar.bad4ff0d.mp4",
+    "bytes": 1571101,
+    "poster": "/clips/xmas-altar.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Helpers hand over essence 27 at a time and each load becomes body runes on the spot, Runecraft 55 to 61.",
+    "recorded": [
+      "2026-12-25T13:52:12.000Z",
+      "2026-12-25T13:52:27.000Z"
+    ],
+    "step": "Runecraft at the body altar",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-elvarg",
+    "kind": "video",
+    "src": "clips/xmas-elvarg.e16e2ede.mp4",
+    "bytes": 900680,
+    "poster": "/clips/xmas-elvarg.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The last hits of the fight with Elvarg. The quest completes, and its experience takes Strength to 99.",
+    "recorded": [
+      "2026-12-25T14:40:00.000Z",
+      "2026-12-25T14:40:15.000Z"
+    ],
+    "step": "Dragon Slayer, the fight with Elvarg",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-dragons",
+    "kind": "video",
+    "src": "clips/xmas-dragons.69de0ba3.mp4",
+    "bytes": 1328742,
+    "poster": "/clips/xmas-dragons.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "A blue dragon task, with the whip and the cannon working together.",
+    "recorded": [
+      "2026-12-25T21:38:50.000Z",
+      "2026-12-25T21:39:05.000Z"
+    ],
+    "step": "Slayer, on a task of 59 blue dragons",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-logout-refused",
+    "kind": "video",
+    "src": "clips/xmas-logout-refused.5968fa3d.mp4",
+    "bytes": 1279231,
+    "poster": "/clips/xmas-logout-refused.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Just after a fall onto the spikes, the watcher calls a logout: another player, who can’t be picked out in this clip, is approaching. The game refuses for the moment, so the character climbs out and waits by the ladder.",
+    "recorded": [
+      "2026-12-25T22:55:52.000Z",
+      "2026-12-25T22:56:07.000Z"
+    ],
+    "step": "The Wilderness course, the second early logout",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-agility99",
+    "kind": "video",
+    "src": "clips/xmas-agility99.5959acdb.mp4",
+    "bytes": 2660872,
+    "poster": "/clips/xmas-agility99.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 14.5,
+    "caption": "The last lap: off the stepping stones, over the log, up the rocks to Agility 99, and straight out to the title screen.",
+    "recorded": [
+      "2026-12-25T23:43:11.000Z",
+      "2026-12-25T23:43:25.500Z"
+    ],
+    "step": "The Wilderness course, the run’s last lap",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
     "id": "agility-lap",
     "kind": "replay",
     "recording": "finish",

@@ -50,6 +50,11 @@ const specs = [
   ['slayer','Slayer with Vannaka','S28s:bank-empty',''],
   ['agility','Agility at the Wilderness course','S28s:agility-kit',''],
 ] as const;
+/** Footage from data/clips.json by step, at most two a step. */
+const clips: Partial<Record<(typeof specs)[number][0], readonly string[]>> = {
+  fire:['xmas-fires'], mine:['xmas-iron'], quests:['xmas-cannon'], ape:['xmas-kolodion'], knights:['xmas-knights'],
+  altar:['xmas-altar'], dragon:['xmas-elvarg'], slayer:['xmas-dragons'], agility:['xmas-logout-refused','xmas-agility99'],
+};
 const runnerStarts = specs.map(([, , prefix]) => {
   const row = log.steps.find(s => s.label.startsWith(prefix));
   if (!row) throw Error('Missing step start: ' + prefix);
@@ -79,7 +84,7 @@ export const steps: Step[] = specs.map(([id,title,prefix,ids],index) => {
   const stretch = index < 5 ? {id:'start', numeral:'I', title:'Quests and early levels'} :
     index < 10 ? {id:'middle', numeral:'II', title:'The road to combat'} : {id:'finish', numeral:'III', title:'Slayer and the finish'};
   const trains = [...new Set(log.levels.filter(([, , r,t]) => ordinal(r,t)>first && ordinal(r,t)<=last).map(([s]) => s))];
-  return { spec:{id,title,from:{run:0,label:prefix},rows:rows.map(r=>r.id),stretch:stretch.id,trains,tricks:id === 'wood' ? ['knife-reset','bury-in-knife-loop'] : id === 'mine' || id === 'fish' ? ['knife-reset'] : [],clips:[]},
+  return { spec:{id,title,from:{run:0,label:prefix},rows:rows.map(r=>r.id),stretch:stretch.id,trains,tricks:id === 'wood' ? ['knife-reset','bury-in-knife-loop'] : id === 'mine' || id === 'fish' ? ['knife-reset'] : [],clips:clips[id] ?? []},
     index,stretch,start,end,startBounds,endBounds,took:last-first,planned,rows,actualLabel:'Logged',comparisonTicks,
     comparison:rows.length ? undefined : 'Rehearsal', composition:{session:last-first,login:0,unassigned:0},
     levelsFrom:levelsAt(start),levelsTo:levelsAt(end),nineties:stamps.filter(s=>s.tick>start&&s.tick<=end),

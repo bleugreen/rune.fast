@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { avifSize, contentTag, jpegSize, mp4Facts } from '../../scripts/world/media';
 import { TOKENS_CLIPS } from '../dev/Tokens';
 import { parseUtc } from '../lib/time';
+import { steps as christmasSteps } from '../route/christmas';
 import { STEPS } from '../route/plan';
 import { SECTION_META } from '../story/sections';
 import { TRICKS } from '../tricks/model';
@@ -105,6 +106,7 @@ describe('the clip registry', () => {
     const placed = [
       ...TRICKS.flatMap((t) => (t.clip ? [t.clip] : [])),
       ...STEPS.flatMap((s) => s.clips),
+      ...christmasSteps.flatMap((s) => s.spec.clips),
       ...SECTION_META.flatMap((s) => s.figures.flatMap((f) => (f.figure.kind === 'clip' ? [f.figure.id] : []))),
       ...TOKENS_CLIPS,
     ];

@@ -15,7 +15,7 @@ const SOURCE_NAMES: Record<SourceLabel, string> = {
 export interface ClipSource {
   /**
    * run feed: the swarm's recording of the demo server's world feed, replayed in 3D.
-   * screen recording: the run host's screen recording of attempt 5, all 28 hours of it.
+   * screen recording: the run host's own screen recording, of attempt 5 or of the Christmas run.
    * lab film: a capture made in the lab, from the rs-sdk fork at `commit`.
    */
   label: SourceLabel;

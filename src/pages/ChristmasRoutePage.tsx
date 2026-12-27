@@ -1,7 +1,9 @@
+import { clipById } from '../clips/registry';
 import { fmtInt } from '../lib/numbers';
+import { parseUtc } from '../lib/time';
 import { christmasRoute, scoreUrl, brackets, finish } from '../route/christmas';
-import type { RouteView } from '../route/model';
-import type { StepWords } from '../route/prose';
+import type { RouteView, Step } from '../route/model';
+import type { Block, StepWords } from '../route/prose';
 import { RouteArticle } from './RouteArticle';
 import figure from './CostPage.module.css';
 import styles from './RoutePage.module.css';
@@ -42,11 +44,17 @@ const opening = [
   <>The <a href="/route">October route</a> used the same clock. For this run the swarm bought supplies, including bones, ore and potions. The bars compare the launch plan or a rehearsal with the runner’s logged ticks. Hatched stretches bracket {brackets.reduce((sum, b) => sum + b.unknown, 0)} scored ticks the log cannot place. The bracket shows where the discrepancy lies, not which ticks inside it are missing. The <a href={scoreUrl}>player’s hiscores</a> give the tick of each 99.</>,
 ];
 
+/** The step's clips and logged-out breaks in the order they happened. */
+const moments = (s: Step): Block[] => [
+  ...s.spec.clips.map((clip) => ({ at: parseUtc(clipById(clip).recorded[0]), block: { clip } })),
+  ...s.breaks.map((b, brk) => ({ at: b.from, block: { brk } })),
+].sort((a, b) => a.at - b.at).map((m) => m.block);
+
 const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmasRoute.steps.map(({spec})=>[spec.id,{
   body: (s: (typeof christmasRoute.steps)[number]) => {
     const first = s.startBounds!, last = s.endBounds!;
     const where = ([lo,hi]: readonly [number,number]) => lo === hi ? fmtInt(lo) : `between ${fmtInt(lo)} and ${fmtInt(hi)}`;
-    return [{p: copy[spec.id]!}, ...s.breaks.map((_, brk) => ({brk})), {p: `Technique: ${techniques[spec.id]}`}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
+    return [{p: copy[spec.id]!}, ...moments(s), {p: `Technique: ${techniques[spec.id]}`}, {p: `Scored clock: starts ${where(first)}; ends ${where(last)}.`}];
   },
   sources: (s: (typeof christmasRoute.steps)[number]) => ['The scored character’s run log and the player’s official level stamps.',
     s.comparison ? 'The rehearsal with the middle full-run total of three Vannaka rehearsals, recorded before the run.' :
