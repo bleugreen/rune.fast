@@ -20,7 +20,140 @@
       "note": "The lab capture of the Firemaking step module from level 80, 5.52 s to 18.48 s into the capture; the counter is the server tick its trace records."
     },
     "trace": "rs-sdk film/samples/firemaking-80/trace.jsonl",
-    "ticks": [[0,67],[91,68],[490,69],[885,70],[1287,71],[1700,72],[2095,73],[2490,74],[2892,75],[3299,76],[3696,77],[4101,78],[4502,79],[4906,80],[5302,81],[5704,82],[6096,83],[6511,84],[6901,85],[7293,86],[7689,87],[8094,88],[8496,89],[8893,90],[9297,91],[9715,92],[10095,93],[10499,94],[11307,96],[11702,97],[12100,98],[12501,99],[12910,100]]
+    "ticks": [
+      [
+        0,
+        67
+      ],
+      [
+        91,
+        68
+      ],
+      [
+        490,
+        69
+      ],
+      [
+        885,
+        70
+      ],
+      [
+        1287,
+        71
+      ],
+      [
+        1700,
+        72
+      ],
+      [
+        2095,
+        73
+      ],
+      [
+        2490,
+        74
+      ],
+      [
+        2892,
+        75
+      ],
+      [
+        3299,
+        76
+      ],
+      [
+        3696,
+        77
+      ],
+      [
+        4101,
+        78
+      ],
+      [
+        4502,
+        79
+      ],
+      [
+        4906,
+        80
+      ],
+      [
+        5302,
+        81
+      ],
+      [
+        5704,
+        82
+      ],
+      [
+        6096,
+        83
+      ],
+      [
+        6511,
+        84
+      ],
+      [
+        6901,
+        85
+      ],
+      [
+        7293,
+        86
+      ],
+      [
+        7689,
+        87
+      ],
+      [
+        8094,
+        88
+      ],
+      [
+        8496,
+        89
+      ],
+      [
+        8893,
+        90
+      ],
+      [
+        9297,
+        91
+      ],
+      [
+        9715,
+        92
+      ],
+      [
+        10095,
+        93
+      ],
+      [
+        10499,
+        94
+      ],
+      [
+        11307,
+        96
+      ],
+      [
+        11702,
+        97
+      ],
+      [
+        12100,
+        98
+      ],
+      [
+        12501,
+        99
+      ],
+      [
+        12910,
+        100
+      ]
+    ]
   },
   {
     "id": "lab-dialogue-burst",
@@ -43,7 +176,140 @@
       "note": "The lab capture of speedrun/lab/quests/aereck-burst.ts, 1.0 s to 13.8 s into the capture; the counter is the server tick its trace records."
     },
     "trace": "rune-fast lab/films/takes/aereck/trace.jsonl",
-    "ticks": [[0,46],[179,47],[578,48],[978,49],[1377,50],[1779,51],[2181,52],[2582,53],[2981,54],[3383,55],[3783,56],[4184,57],[4585,58],[4985,59],[5386,60],[5785,61],[6188,62],[6586,63],[6986,64],[7385,65],[7786,66],[8188,67],[8588,68],[8987,69],[9390,70],[9789,71],[10190,72],[10591,73],[10994,74],[11394,75],[11795,76],[12200,77],[12596,78]]
+    "ticks": [
+      [
+        0,
+        46
+      ],
+      [
+        179,
+        47
+      ],
+      [
+        578,
+        48
+      ],
+      [
+        978,
+        49
+      ],
+      [
+        1377,
+        50
+      ],
+      [
+        1779,
+        51
+      ],
+      [
+        2181,
+        52
+      ],
+      [
+        2582,
+        53
+      ],
+      [
+        2981,
+        54
+      ],
+      [
+        3383,
+        55
+      ],
+      [
+        3783,
+        56
+      ],
+      [
+        4184,
+        57
+      ],
+      [
+        4585,
+        58
+      ],
+      [
+        4985,
+        59
+      ],
+      [
+        5386,
+        60
+      ],
+      [
+        5785,
+        61
+      ],
+      [
+        6188,
+        62
+      ],
+      [
+        6586,
+        63
+      ],
+      [
+        6986,
+        64
+      ],
+      [
+        7385,
+        65
+      ],
+      [
+        7786,
+        66
+      ],
+      [
+        8188,
+        67
+      ],
+      [
+        8588,
+        68
+      ],
+      [
+        8987,
+        69
+      ],
+      [
+        9390,
+        70
+      ],
+      [
+        9789,
+        71
+      ],
+      [
+        10190,
+        72
+      ],
+      [
+        10591,
+        73
+      ],
+      [
+        10994,
+        74
+      ],
+      [
+        11394,
+        75
+      ],
+      [
+        11795,
+        76
+      ],
+      [
+        12200,
+        77
+      ],
+      [
+        12596,
+        78
+      ]
+    ]
   },
   {
     "id": "lab-dialogue-fixed",
@@ -66,7 +332,112 @@
       "note": "The lab capture of speedrun/lab/quests/aereck-burst.ts, 13.3 s to 23.3 s into the capture; the counter is the server tick its trace records."
     },
     "trace": "rune-fast lab/films/takes/aereck/trace.jsonl",
-    "ticks": [[0,77],[296,78],[701,79],[1100,80],[1500,81],[1900,82],[2301,83],[2701,84],[3102,85],[3504,86],[3906,87],[4307,88],[4709,89],[5108,90],[5509,91],[5909,92],[6309,93],[6708,94],[7110,95],[7509,96],[7908,97],[8310,98],[8707,99],[9109,100],[9509,101],[9910,102]]
+    "ticks": [
+      [
+        0,
+        77
+      ],
+      [
+        296,
+        78
+      ],
+      [
+        701,
+        79
+      ],
+      [
+        1100,
+        80
+      ],
+      [
+        1500,
+        81
+      ],
+      [
+        1900,
+        82
+      ],
+      [
+        2301,
+        83
+      ],
+      [
+        2701,
+        84
+      ],
+      [
+        3102,
+        85
+      ],
+      [
+        3504,
+        86
+      ],
+      [
+        3906,
+        87
+      ],
+      [
+        4307,
+        88
+      ],
+      [
+        4709,
+        89
+      ],
+      [
+        5108,
+        90
+      ],
+      [
+        5509,
+        91
+      ],
+      [
+        5909,
+        92
+      ],
+      [
+        6309,
+        93
+      ],
+      [
+        6708,
+        94
+      ],
+      [
+        7110,
+        95
+      ],
+      [
+        7509,
+        96
+      ],
+      [
+        7908,
+        97
+      ],
+      [
+        8310,
+        98
+      ],
+      [
+        8707,
+        99
+      ],
+      [
+        9109,
+        100
+      ],
+      [
+        9509,
+        101
+      ],
+      [
+        9910,
+        102
+      ]
+    ]
   },
   {
     "id": "lab-relog",
@@ -89,7 +460,112 @@
       "note": "The lab capture of speedrun/lib/session.ts relog followed by speedrun/helpers/wine-receive.ts openBankThroughPages, the Cooking step’s own calls, run through rune-fast lab/films/relog-bank.ts (which starts the page server the in-page login needs), 6.4 s to 16.4 s into the capture; the counter is the server tick its trace records."
     },
     "trace": "rune-fast lab/films/takes/relog/trace.jsonl",
-    "ticks": [[0,58],[386,59],[784,60],[1186,61],[1585,62],[1985,63],[2384,64],[2785,65],[3184,66],[3585,67],[3996,68],[4389,69],[4790,70],[5190,71],[5591,72],[5991,73],[6394,74],[6797,75],[7195,76],[7596,77],[7995,78],[8397,79],[8796,80],[9195,81],[9594,82],[9996,83]]
+    "ticks": [
+      [
+        0,
+        58
+      ],
+      [
+        386,
+        59
+      ],
+      [
+        784,
+        60
+      ],
+      [
+        1186,
+        61
+      ],
+      [
+        1585,
+        62
+      ],
+      [
+        1985,
+        63
+      ],
+      [
+        2384,
+        64
+      ],
+      [
+        2785,
+        65
+      ],
+      [
+        3184,
+        66
+      ],
+      [
+        3585,
+        67
+      ],
+      [
+        3996,
+        68
+      ],
+      [
+        4389,
+        69
+      ],
+      [
+        4790,
+        70
+      ],
+      [
+        5190,
+        71
+      ],
+      [
+        5591,
+        72
+      ],
+      [
+        5991,
+        73
+      ],
+      [
+        6394,
+        74
+      ],
+      [
+        6797,
+        75
+      ],
+      [
+        7195,
+        76
+      ],
+      [
+        7596,
+        77
+      ],
+      [
+        7995,
+        78
+      ],
+      [
+        8397,
+        79
+      ],
+      [
+        8796,
+        80
+      ],
+      [
+        9195,
+        81
+      ],
+      [
+        9594,
+        82
+      ],
+      [
+        9996,
+        83
+      ]
+    ]
   },
   {
     "id": "lab-bury",
@@ -112,7 +588,140 @@
       "note": "The lab capture of speedrun/skills/woodcutting.ts burying in the knife loop, staged on a fresh account at the willow stand with Woodcutting 73, Prayer 70, the axe, the knife, one normal log and 20 bones, 8.0 s to 21.0 s into the capture; the counter is the server tick its trace records."
     },
     "trace": "rune-fast lab/films/takes/bury/trace.jsonl",
-    "ticks": [[0,80],[386,81],[787,82],[1188,83],[1591,84],[1991,85],[2391,86],[2794,87],[3193,88],[3594,89],[3995,90],[4393,91],[4795,92],[5195,93],[5595,94],[5995,95],[6394,96],[6794,97],[7196,98],[7597,99],[7998,100],[8399,101],[8799,102],[9198,103],[9599,104],[10002,105],[10401,106],[10807,107],[11203,108],[11605,109],[12003,110],[12405,111],[12805,112]]
+    "ticks": [
+      [
+        0,
+        80
+      ],
+      [
+        386,
+        81
+      ],
+      [
+        787,
+        82
+      ],
+      [
+        1188,
+        83
+      ],
+      [
+        1591,
+        84
+      ],
+      [
+        1991,
+        85
+      ],
+      [
+        2391,
+        86
+      ],
+      [
+        2794,
+        87
+      ],
+      [
+        3193,
+        88
+      ],
+      [
+        3594,
+        89
+      ],
+      [
+        3995,
+        90
+      ],
+      [
+        4393,
+        91
+      ],
+      [
+        4795,
+        92
+      ],
+      [
+        5195,
+        93
+      ],
+      [
+        5595,
+        94
+      ],
+      [
+        5995,
+        95
+      ],
+      [
+        6394,
+        96
+      ],
+      [
+        6794,
+        97
+      ],
+      [
+        7196,
+        98
+      ],
+      [
+        7597,
+        99
+      ],
+      [
+        7998,
+        100
+      ],
+      [
+        8399,
+        101
+      ],
+      [
+        8799,
+        102
+      ],
+      [
+        9198,
+        103
+      ],
+      [
+        9599,
+        104
+      ],
+      [
+        10002,
+        105
+      ],
+      [
+        10401,
+        106
+      ],
+      [
+        10807,
+        107
+      ],
+      [
+        11203,
+        108
+      ],
+      [
+        11605,
+        109
+      ],
+      [
+        12003,
+        110
+      ],
+      [
+        12405,
+        111
+      ],
+      [
+        12805,
+        112
+      ]
+    ]
   },
   {
     "id": "lab-bank-pair",
@@ -136,7 +745,128 @@
       "note": "One lab capture at the Varrock west bank of speedrun/lab/measure-bank.ts’s two deposits, the stock bot.depositItem(/./, -1) and speedrun/lib/bank.ts depositAll, run on the same 24 items by rune-fast lab/films/bank-pair.ts. Each side is the inventory panel, cropped and doubled, from the tick its first deposit went out in: 12.0 s and 38.4 s into the capture. The counter is server ticks since that tick."
     },
     "trace": "rune-fast lab/films/takes/bank/trace.jsonl",
-    "ticks": [[0,0],[396,1],[803,2],[1199,3],[1598,4],[1998,5],[2399,6],[2799,7],[3198,8],[3599,9],[3999,10],[4401,11],[4801,12],[5201,13],[5602,14],[6003,15],[6404,16],[6803,17],[7204,18],[7605,19],[8006,20],[8406,21],[8806,22],[9209,23],[9609,24],[10009,25],[10408,26],[10808,27],[11211,28],[11610,29]]
+    "ticks": [
+      [
+        0,
+        0
+      ],
+      [
+        396,
+        1
+      ],
+      [
+        803,
+        2
+      ],
+      [
+        1199,
+        3
+      ],
+      [
+        1598,
+        4
+      ],
+      [
+        1998,
+        5
+      ],
+      [
+        2399,
+        6
+      ],
+      [
+        2799,
+        7
+      ],
+      [
+        3198,
+        8
+      ],
+      [
+        3599,
+        9
+      ],
+      [
+        3999,
+        10
+      ],
+      [
+        4401,
+        11
+      ],
+      [
+        4801,
+        12
+      ],
+      [
+        5201,
+        13
+      ],
+      [
+        5602,
+        14
+      ],
+      [
+        6003,
+        15
+      ],
+      [
+        6404,
+        16
+      ],
+      [
+        6803,
+        17
+      ],
+      [
+        7204,
+        18
+      ],
+      [
+        7605,
+        19
+      ],
+      [
+        8006,
+        20
+      ],
+      [
+        8406,
+        21
+      ],
+      [
+        8806,
+        22
+      ],
+      [
+        9209,
+        23
+      ],
+      [
+        9609,
+        24
+      ],
+      [
+        10009,
+        25
+      ],
+      [
+        10408,
+        26
+      ],
+      [
+        10808,
+        27
+      ],
+      [
+        11211,
+        28
+      ],
+      [
+        11610,
+        29
+      ]
+    ]
   },
   {
     "id": "finish-rekit",
@@ -296,6 +1026,206 @@
     "source": {
       "label": "screen recording",
       "note": "The run host’s screen recording of attempt 5, cropped to the game canvas; times from the recording’s own clock, which runs 4 s behind its file name."
+    }
+  },
+  {
+    "id": "xmas-fires",
+    "kind": "video",
+    "src": "clips/xmas-fires.4ddfa9a6.mp4",
+    "bytes": 2998480,
+    "poster": "/clips/xmas-fires.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Fires go up along two rows of logs already laid on the path at Lumbridge, Firemaking 15 to 39 in fifteen seconds.",
+    "recorded": [
+      "2026-12-25T11:17:27.000Z",
+      "2026-12-25T11:17:42.000Z"
+    ],
+    "step": "Firemaking, on the line of fires",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-iron",
+    "kind": "video",
+    "src": "clips/xmas-iron.265a4872.mp4",
+    "bytes": 2678645,
+    "poster": "/clips/xmas-iron.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The first iron at Ardougne: the character moves from rock to rock and drops the ore where it stands, Mining 64 to 66.",
+    "recorded": [
+      "2026-12-25T11:51:47.000Z",
+      "2026-12-25T11:52:02.000Z"
+    ],
+    "step": "Mining at Ardougne",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-cannon",
+    "kind": "video",
+    "src": "clips/xmas-cannon.6efdbe89.mp4",
+    "bytes": 1081035,
+    "poster": "/clips/xmas-cannon.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The cannon goes up among the Wilderness spiders, base, stand, barrels and furnace. Its first shots take Ranged from 1 to 25.",
+    "recorded": [
+      "2026-12-25T12:39:48.000Z",
+      "2026-12-25T12:40:03.000Z"
+    ],
+    "step": "The cannon, after Dwarf Cannon",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-kolodion",
+    "kind": "video",
+    "src": "clips/xmas-kolodion.2aaafa72.mp4",
+    "bytes": 729197,
+    "poster": "/clips/xmas-kolodion.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The Mage Arena fight: one of Kolodion’s forms falls, and he comes back as a black demon.",
+    "recorded": [
+      "2026-12-25T13:13:02.000Z",
+      "2026-12-25T13:13:17.000Z"
+    ],
+    "step": "The Mage Arena, before the knights",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-knights",
+    "kind": "video",
+    "src": "clips/xmas-knights.4cdd27d2.mp4",
+    "bytes": 1060799,
+    "poster": "/clips/xmas-knights.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Between the knight’s stuns the character casts Charge until Magic reaches 99, then turns to arrows: Fletching reaches 48 within seconds.",
+    "recorded": [
+      "2026-12-25T13:29:23.000Z",
+      "2026-12-25T13:29:38.000Z"
+    ],
+    "step": "Pickpocketing and casting at the knights",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-altar",
+    "kind": "video",
+    "src": "clips/xmas-altar.bad4ff0d.mp4",
+    "bytes": 1571101,
+    "poster": "/clips/xmas-altar.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "Helpers hand over essence 27 at a time and each load becomes body runes on the spot, Runecraft 55 to 61.",
+    "recorded": [
+      "2026-12-25T13:52:12.000Z",
+      "2026-12-25T13:52:27.000Z"
+    ],
+    "step": "Runecraft at the body altar",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-elvarg",
+    "kind": "video",
+    "src": "clips/xmas-elvarg.e16e2ede.mp4",
+    "bytes": 900680,
+    "poster": "/clips/xmas-elvarg.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The last hits of the fight with Elvarg. The quest completes, and its experience takes Strength to 99.",
+    "recorded": [
+      "2026-12-25T14:40:00.000Z",
+      "2026-12-25T14:40:15.000Z"
+    ],
+    "step": "Dragon Slayer, the fight with Elvarg",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-dragons",
+    "kind": "video",
+    "src": "clips/xmas-dragons.69de0ba3.mp4",
+    "bytes": 1328742,
+    "poster": "/clips/xmas-dragons.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "A blue dragon task, with the whip and the cannon working together.",
+    "recorded": [
+      "2026-12-25T21:38:50.000Z",
+      "2026-12-25T21:39:05.000Z"
+    ],
+    "step": "Slayer, on a task of 59 blue dragons",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-logout-refused",
+    "kind": "video",
+    "src": "clips/xmas-logout-refused.5968fa3d.mp4",
+    "bytes": 1279231,
+    "poster": "/clips/xmas-logout-refused.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 15,
+    "caption": "The watcher has called for a logout as another player approaches, just after a fall onto the spikes. The game refuses until ten seconds after combat ends, so the character climbs out and waits by the ladder. The log shows no hit from another player before the call.",
+    "recorded": [
+      "2026-12-25T22:55:52.000Z",
+      "2026-12-25T22:56:07.000Z"
+    ],
+    "step": "The Wilderness course, the second early logout",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
+    }
+  },
+  {
+    "id": "xmas-agility99",
+    "kind": "video",
+    "src": "clips/xmas-agility99.5959acdb.mp4",
+    "bytes": 2660872,
+    "poster": "/clips/xmas-agility99.jpg",
+    "width": 1422,
+    "height": 936,
+    "seconds": 14.5,
+    "caption": "The last lap: off the stepping stones, over the log, up the rocks to Agility 99, and straight out to the title screen.",
+    "recorded": [
+      "2026-12-25T23:43:11.000Z",
+      "2026-12-25T23:43:25.500Z"
+    ],
+    "step": "The Wilderness course, the run’s last lap",
+    "source": {
+      "label": "screen recording",
+      "note": "The run host’s screen recording of the Christmas run, cropped to the game canvas; times from the recording’s own clock, good to about a quarter second."
     }
   },
   {
