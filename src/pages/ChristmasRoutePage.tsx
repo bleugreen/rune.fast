@@ -63,8 +63,8 @@ function scoredBounds(s: Step): string[] {
 const words: Record<string, StepWords<RouteView>> = Object.fromEntries(christmasRoute.steps.map(({spec})=>[spec.id,{
   body: (s: Step) => [
     {p: copy[spec.id]!},
-    ...moments(s),
     ...(spec.id === firstHatched ? [{note: 'Where the line on the left is hatched, the log is missing a few of the ticks the hiscore counted.'}] : []),
+    ...moments(s),
     {p: `Technique: ${techniques[spec.id]}`},
   ],
   sources: (s: Step) => ['The scored character’s run log and the player’s official level stamps.',
